@@ -1,0 +1,444 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroArt from '@/components/HeroArt.astro';
+import Icon from '@/components/Icon.astro';
+import ContactButton from '@/components/ContactButton.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ProjectCover from '@/components/ProjectCover.astro';
+import ReraBox from '@/components/ReraBox.astro';
+import MapEmbed from '@/components/MapEmbed.astro';
+import FaqList from '@/components/FaqList.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { site } from '@/config/site';
+import { getFeaturedProjects, getDevelopers, getProject } from '@/lib/projects';
+import { featuredFaqs } from '@/data/faqs';
+import { generalMessage, siteVisitMessage, projectMessage } from '@/lib/whatsapp';
+import { faqSchema } from '@/lib/schema';
+
+const projects = getFeaturedProjects();
+const spotlight = projects[0];
+const developers = getDevelopers().map((d) => ({ ...d, items: d.projects.map((s) => getProject(s)!) }));
+const posts = (await getCollection('blog', (p) => !p.data.draft))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf())
+  .slice(0, 3);
+
+const stats = [
+  { value: '920', unit: 'sq km', label: 'Planned SIR area*' },
+  { value: '22', unit: 'villages', label: 'Within the SIR*' },
+  { value: '≈100', unit: 'km', label: 'From Ahmedabad' },
+  { value: 'DMIC', unit: '', label: 'Industrial corridor node' },
+];
+
+const ticker = [
+  'Invest inside Dholera',
+  'Inside Dholera: the Activation Area',
+  'Inside Dholera: the international airport',
+  'Inside Dholera: the Ahmedabad–Dholera expressway',
+  'Inside Dholera: the semiconductor fab',
+  'Inside Dholera: the Delhi–Mumbai Industrial Corridor',
+  'Guided site visits from Ahmedabad',
+  'RERA details shown only when verified',
+];
+
+const trust = [
+  { icon: 'shield', title: 'RERA-first approach', text: 'We publish a registration number only after verifying it on the official portal.' },
+  { icon: 'file', title: 'Documents on request', text: 'Ask for the brochure and document list before you decide to visit.' },
+  { icon: 'calendar', title: 'Guided site visits', text: 'Book a visit by WhatsApp, phone or email and see the location first-hand.' },
+] as const;
+
+const why = [
+  { icon: 'building', title: 'Planned greenfield city', text: 'Dholera SIR is planned as a master-planned smart city under the Delhi–Mumbai Industrial Corridor programme.' },
+  { icon: 'road', title: 'Connectivity projects', text: 'Road, expressway and airport projects have been planned for the region. Their status changes, so verify the latest.' },
+  { icon: 'factory', title: 'Industrial announcements', text: 'Industrial and semiconductor investments have been publicly announced for the region by various organisations.' },
+  { icon: 'leaf', title: 'Zoned, utility-led planning', text: 'The master plan separates residential, commercial and industrial zones with planned utility networks.' },
+] as const;
+
+const pillars = [
+  { icon: 'calendar', title: 'Get inside early', text: 'The biggest moves in a new city tend to come while it is being built, not after it is finished.' },
+  { icon: 'pin', title: 'Stay inside the growth zone', text: 'Choose locations inside Dholera, close to the Activation Area, expressway, airport and industry, where the infrastructure is going in.' },
+  { icon: 'shield', title: 'Know what is inside the paperwork', text: 'Choose title-clear projects with a RERA number you have checked, and hold for the long term.' },
+] as const;
+
+const steps = [
+  { n: '01', title: 'Enquire', text: 'Message us on WhatsApp or fill in the form with what you are looking for.' },
+  { n: '02', title: 'Receive information', text: 'We share the brochure, RERA status and document list for the project.' },
+  { n: '03', title: 'Visit the site', text: 'Book a guided visit and inspect the location and surroundings yourself.' },
+  { n: '04', title: 'Verify and decide', text: 'Have your own lawyer review the documents. Decide in your own time.' },
+] as const;
+---
+
+<BaseLayout
+  path="/"
+  title="Invest Inside Dholera | Smart City Dholera Projects, Gujarat"
+  description={site.description}
+  whatsappMessage={generalMessage()}
+  schemas={[faqSchema(featuredFaqs)]}
+>
+  <!-- HERO -->
+  <section class="on-dark relative isolate overflow-hidden bg-navy-950 text-white">
+    <div class="aurora aurora-1 -left-40 -top-40 h-[34rem] w-[34rem] bg-gold-500/25" aria-hidden="true"></div>
+    <div class="aurora aurora-2 -right-32 top-24 h-[30rem] w-[30rem] bg-navy-500/50" aria-hidden="true"></div>
+    <div class="grid-fade absolute inset-0" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" aria-hidden="true"></div>
+
+    <div class="container-x relative grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
+      <div>
+        <p class="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">
+          <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-gold-400"></span></span>
+          Inside Dholera · Inside the growth
+        </p>
+        <h1 class="mt-6 text-4xl leading-[1.08] font-semibold text-white sm:text-5xl lg:text-[4.1rem]">
+          Invest <span class="text-gold-gradient italic">inside Dholera.</span> Grow from the inside.
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-7 text-navy-200 sm:text-lg sm:leading-8">
+          A new city's growth happens inside it. In Dholera, that is where the expressway, international airport, semiconductor
+          fab and Activation Area are being built right now. We bring you projects inside Dholera from GAP Group, Seksaria Group,
+          Gohil Developers, SmartHomes and 7 Oak, and help you compare, verify and visit.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <ContactButton kind="whatsapp" variant="gold" label="Book a site visit" message={siteVisitMessage()} location="hero" intent="site_visit" />
+          <a href="/projects/" class="btn btn-outline-light backdrop-blur">
+            Explore projects <Icon name="arrow" size={18} />
+          </a>
+        </div>
+        <p class="mt-5 text-sm text-navy-300">
+          Or call <a class="font-semibold text-white underline decoration-gold-500 underline-offset-4" href={`tel:${site.contact.phoneE164}`} data-track="phone_click" data-track-location="hero">{site.contact.phoneDisplay}</a>
+        </p>
+
+        <dl class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4">
+          {
+            stats.map((s) => (
+              <div class="bg-navy-950/70 px-4 py-4 backdrop-blur">
+                <dt class="sr-only">{s.label}</dt>
+                <dd>
+                  <span class="font-serif text-2xl font-semibold text-gold-300 sm:text-3xl">{s.value}</span>
+                  {s.unit && <span class="ml-1 text-xs font-medium uppercase tracking-wider text-gold-300/80">{s.unit}</span>}
+                  <span class="mt-1 block text-xs text-navy-300">{s.label}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="mt-3 text-[11px] text-navy-400">*Commonly cited figures for Dholera SIR. Please verify with the authority.</p>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div class="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-tr from-gold-500/30 via-transparent to-navy-500/30 blur-2xl" aria-hidden="true"></div>
+        <div class="relative rotate-[-2deg] rounded-[2rem] p-2 ring-1 ring-gold-400/40 transition-transform duration-700 hover:rotate-0">
+          <HeroArt />
+        </div>
+        <div class="glass float-slow absolute -left-4 top-10 hidden items-center gap-3 rounded-2xl px-4 py-3 shadow-lift sm:flex">
+          <span class="icon-tile !h-10 !w-10"><Icon name="shield" size={20} /></span>
+          <span class="text-sm leading-tight"><strong class="block text-white">RERA-first</strong><span class="text-navy-200">Verified before listing</span></span>
+        </div>
+        <div class="glass float-slower absolute -right-3 bottom-12 hidden items-center gap-3 rounded-2xl px-4 py-3 shadow-lift sm:flex">
+          <span class="icon-tile !h-10 !w-10"><Icon name="calendar" size={20} /></span>
+          <span class="text-sm leading-tight"><strong class="block text-white">Site visits</strong><span class="text-navy-200">Book on WhatsApp</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="marquee-wrap overflow-hidden bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500 py-3 text-navy-950" aria-label="Dholera highlights">
+    <div class="marquee">
+      {
+        [0, 1].map((dup) => (
+          <ul class="flex shrink-0 items-center" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {ticker.map((t) => (
+              <li class="flex items-center gap-6 px-6 text-sm font-semibold uppercase tracking-[0.14em] whitespace-nowrap">
+                {t}
+                <span class="text-navy-900/60" aria-hidden="true">✦</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- INVESTOR MESSAGE -->
+  <section class="section relative isolate overflow-hidden bg-white" aria-labelledby="investor-message">
+    <div class="aurora aurora-2 -right-40 top-10 h-[28rem] w-[28rem] bg-gold-300/30" aria-hidden="true"></div>
+    <div class="container-x grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <figure data-reveal>
+        <p class="eyebrow">The Inside Dholera message</p>
+        <blockquote class="mt-5">
+          <p id="investor-message" class="font-serif text-3xl leading-tight font-semibold text-navy-950 sm:text-4xl lg:text-[2.75rem]">
+            Don't watch Dholera grow from the outside.
+            <span class="text-gold-gradient italic">Invest inside it.</span>
+          </p>
+          <p class="mt-6 max-w-2xl text-base leading-7 text-navy-700 sm:text-lg sm:leading-8">
+            Dholera is India's first greenfield smart city on the Delhi–Mumbai Industrial Corridor, and it is being built now. A new
+            city's value builds up inside it, close to the roads, utilities, airport and industry. For the greatest growth potential,
+            invest inside Dholera, with a trusted developer and every document verified, and give your investment the time a new
+            city needs to grow.
+          </p>
+        </blockquote>
+        <figcaption class="mt-6 text-sm font-semibold text-navy-900">The {site.name} team</figcaption>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <ContactButton kind="whatsapp" variant="gold" label="Get inside Dholera" message={generalMessage()} location="investor_message" intent="enquiry" />
+          <a href="/about-dholera/" class="btn btn-outline">Why Dholera <Icon name="arrow" size={18} /></a>
+        </div>
+      </figure>
+      <ul class="grid gap-4">
+        {
+          pillars.map((p, i) => (
+            <li class="card-luxe flex items-start gap-4 p-6" data-reveal data-reveal-delay={String(i + 1)}>
+              <span class="icon-tile shrink-0"><Icon name={p.icon} size={22} /></span>
+              <div>
+                <h3 class="text-xl font-semibold">{p.title}</h3>
+                <p class="mt-1 text-sm leading-6 text-navy-700">{p.text}</p>
+              </div>
+            </li>
+          ))
+        }
+        <li class="px-2 text-xs leading-5 text-navy-500">
+          Property values can fall as well as rise. Growth is not guaranteed, and past trends do not predict future returns.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="border-b border-navy-100 bg-white" aria-label="How we work">
+    <ul class="container-x grid gap-6 py-10 md:grid-cols-3">
+      {
+        trust.map((t, i) => (
+          <li class="flex items-start gap-4" data-reveal data-reveal-delay={String(i + 1)}>
+            <span class="icon-tile shrink-0"><Icon name={t.icon} size={22} /></span>
+            <div>
+              <h2 class="font-serif text-lg font-semibold">{t.title}</h2>
+              <p class="mt-1 text-sm leading-6 text-navy-700">{t.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- WHY DHOLERA -->
+  <section class="section relative overflow-hidden bg-gradient-to-b from-navy-50 to-white">
+    <div class="container-x">
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="What's inside Dholera"
+          title="The growth story being built inside Dholera"
+          intro="Dholera is a government-notified Special Investment Region. These are the themes buyers most often ask about, and each one should be checked against current official sources."
+        />
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          why.map((w, i) => (
+            <div class="card-luxe p-7" data-reveal data-reveal-delay={String((i % 3) + 1)}>
+              <span class="icon-tile"><Icon name={w.icon} size={24} /></span>
+              <h3 class="mt-6 text-xl font-semibold">{w.title}</h3>
+              <p class="mt-2 text-sm leading-6 text-navy-700">{w.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-8 text-sm text-navy-600" data-reveal>
+        Information is compiled from public sources and may change. <a class="font-semibold underline decoration-gold-500 decoration-2 underline-offset-4" href="/about-dholera/">Read more about Dholera</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- SPOTLIGHT -->
+  {
+    spotlight && (
+      <section class="on-dark relative isolate overflow-hidden bg-navy-950 py-20 text-white sm:py-24">
+        <div class="aurora aurora-2 -left-24 bottom-0 h-96 w-96 bg-gold-500/20" aria-hidden="true" />
+        <div class="grid-fade absolute inset-0 opacity-60" aria-hidden="true" />
+        <div class="container-x relative grid items-center gap-12 lg:grid-cols-2">
+          <div class="relative" data-reveal>
+            <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-gold-400/40 to-transparent blur-2xl" aria-hidden="true" />
+            <div class="group relative aspect-[4/3] overflow-hidden rounded-[1.75rem] ring-1 ring-gold-400/40 shadow-lift">
+              <ProjectCover slug={spotlight.slug} name={spotlight.name} category={spotlight.category} sizes="(min-width: 1024px) 50vw, 100vw" />
+            </div>
+          </div>
+          <div data-reveal data-reveal-delay="2">
+            <p class="eyebrow">Spotlight inside Dholera</p>
+            {spotlight.developer && <p class="text-sm font-medium text-navy-300">By {spotlight.developer}</p>}
+            <h2 class="mt-2 text-4xl font-semibold text-white sm:text-5xl">{spotlight.name}</h2>
+            <p class="mt-5 text-base leading-7 text-navy-200 sm:text-lg">{spotlight.summary}</p>
+            {spotlight.amenities && (
+              <ul class="mt-7 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+                {spotlight.amenities.slice(0, 6).map((a) => (
+                  <li class="flex items-center gap-2 text-sm text-navy-100">
+                    <Icon name="check" size={18} class="shrink-0 text-gold-400" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {spotlight.nearby && (
+              <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {spotlight.nearby.slice(0, 4).map((n) => (
+                  <div class="glass flex flex-col-reverse rounded-xl px-3 py-3">
+                    <dt class="mt-0.5 text-xs leading-4 text-navy-200">{n.place}</dt>
+                    <dd class="font-serif text-lg font-semibold text-gold-300">{n.distance}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <p class="mt-3 text-[11px] text-navy-400">Approximate distances as stated by the developer. Please verify.</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ContactButton kind="whatsapp" variant="gold" label="Enquire on WhatsApp" message={projectMessage(spotlight.name)} location="home_spotlight" project={spotlight.slug} />
+              <a href={`/projects/${spotlight.slug}/`} class="btn btn-outline-light">
+                View project <Icon name="arrow" size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- DEVELOPERS -->
+  <section class="section bg-gradient-to-b from-white to-navy-50">
+    <div class="container-x">
+      <div data-reveal>
+        <SectionHeading eyebrow="Inside Dholera developers" title="Five developers. All inside Dholera." intro="Apartments, studios, villas, plots, a hotel and a township, all inside Dholera. Ask us for brochures, RERA details and a guided visit." />
+      </div>
+      <div class="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        {
+          developers.map((d, i) => (
+            <div class="on-dark relative isolate overflow-hidden rounded-[1.75rem] bg-navy-950 p-7 text-white ring-1 ring-gold-400/30 sm:p-9" data-reveal data-reveal-delay={String((i % 3) + 1)}>
+              <div class="aurora aurora-1 -right-16 -top-16 h-64 w-64 bg-gold-500/25" aria-hidden="true" />
+              <div class="grid-fade absolute inset-0 opacity-50" aria-hidden="true" />
+              <div class="relative">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">Developer</p>
+                <h3 class="mt-2 text-3xl font-semibold text-white">{d.name}</h3>
+                <p class="mt-3 text-sm leading-6 text-navy-200">{d.summary}</p>
+                <ul class="mt-7 space-y-3">
+                  {d.items.map((p) => (
+                    <li>
+                      <a href={`/projects/${p.slug}/`} class="glass group flex items-center justify-between gap-4 rounded-xl px-4 py-3.5 transition hover:bg-white/15">
+                        <span>
+                          <span class="block font-serif text-lg font-semibold text-white">{p.name}</span>
+                          <span class="block text-xs text-navy-200">{p.category}{p.status ? ` · ${p.status}` : ''}</span>
+                        </span>
+                        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition group-hover:translate-x-1">
+                          <Icon name="arrow" size={16} />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section defer-render bg-white">
+    <div class="container-x">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+        <SectionHeading eyebrow="Inside Dholera" title="Featured projects inside Dholera" intro="Brochures, RERA status and location for each project. Prices are shown only when verified." />
+        <a href="/projects/" class="btn btn-outline shrink-0">All projects <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="mt-10 grid gap-8 md:grid-cols-2">
+        {projects.map((p, i) => <div data-reveal data-reveal-delay={String(i + 1)}><ProjectCard project={p} location="home_featured" /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section defer-render relative bg-gradient-to-b from-navy-50 to-white">
+    <div class="container-x">
+      <div data-reveal><SectionHeading eyebrow="How it works" title="A clear, no-pressure process" align="center" /></div>
+      <div class="relative mt-14">
+      <div class="absolute left-0 right-0 top-10 hidden h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent lg:block" aria-hidden="true"></div>
+      <ol class="relative grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s, i) => (
+            <li class="card-luxe relative p-7" data-reveal data-reveal-delay={String((i % 3) + 1)}>
+              <span class="numeral text-6xl">{s.n}</span>
+              <h3 class="mt-3 text-xl font-semibold">{s.title}</h3>
+              <p class="mt-2 text-sm leading-6 text-navy-700">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- RERA + DUE DILIGENCE -->
+  <section class="section defer-render on-dark relative isolate overflow-hidden bg-navy-900 text-white">
+    <div class="grid-fade absolute inset-0 opacity-70" aria-hidden="true"></div>
+    <div class="container-x relative grid items-start gap-10 lg:grid-cols-2">
+      <div data-reveal>
+        <SectionHeading dark eyebrow="Due diligence" title="Verify before you decide" intro="Whichever project you consider, check these four things independently." />
+        <ul class="mt-8 space-y-4">
+          {
+            ['RERA registration number and status on the official portal', 'Title documents and chain of ownership', 'Approved layout and permissions from the competent authority', 'Written payment terms, possession timeline and total cost'].map((t) => (
+              <li class="flex gap-3 text-navy-100">
+                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950"><Icon name="check" size={14} /></span>
+                <span>{t}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/blog/dholera-plot-due-diligence-checklist/" class="btn btn-outline-light mt-8">Read the full checklist</a>
+      </div>
+      <div data-reveal data-reveal-delay="2"><ReraBox /></div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="section defer-render">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div data-reveal>
+        <SectionHeading eyebrow="Location" title="Find your way inside Dholera" intro="Dholera lies in Ahmedabad district, roughly 100 km from Ahmedabad city. We share exact project locations on enquiry and during site visits." />
+        <ContactButton kind="whatsapp" variant="gold" label="Ask for directions" message={siteVisitMessage()} location="home_map" intent="site_visit" class="mt-6" />
+      </div>
+      <div data-reveal data-reveal-delay="2">
+        <MapEmbed query={site.mapCentre.query} lat={site.mapCentre.lat} lng={site.mapCentre.lng} title="Map of Dholera SIR, Gujarat" location="home_map" approximate />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section defer-render bg-navy-50">
+    <div class="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div data-reveal>
+        <SectionHeading eyebrow="FAQs" title="Common questions" intro="Straight answers about Dholera, RERA and site visits." />
+        <a href="/faqs/" class="btn btn-outline mt-6">See all FAQs</a>
+      </div>
+      <div data-reveal data-reveal-delay="2"><FaqList items={featuredFaqs.slice(0, 5)} /></div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section defer-render">
+    <div class="container-x">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+        <SectionHeading eyebrow="Guides" title="Learn before you buy" />
+        <a href="/blog/" class="btn btn-outline shrink-0">All articles <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          posts.map((p, i) => (
+            <article class="card-luxe relative flex flex-col p-7" data-reveal data-reveal-delay={String(i + 1)}>
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold-700">{p.data.readingMinutes} min read</p>
+              <h3 class="mt-3 text-xl font-semibold leading-snug">
+                <a href={`/blog/${p.id}/`} class="after:absolute after:inset-0 hover:text-navy-600">{p.data.title}</a>
+              </h3>
+              <p class="mt-3 text-sm leading-6 text-navy-700">{p.data.description}</p>
+              <span class="mt-auto pt-5 text-sm font-semibold text-gold-700">Read article →</span>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand location="home_cta" />
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import ProjectCover from './ProjectCover.astro';
+import Icon from './Icon.astro';
+import ContactButton from './ContactButton.astro';
+import { priceLabel, type Project } from '@/lib/projects';
+import { projectMessage } from '@/lib/whatsapp';
+
+interface Props { project: Project; location?: string }
+const { project: p, location = 'project_card' } = Astro.props;
+const keySpec =
+  p.specs.find((s) => s.label === 'Configuration') ?? p.specs.find((s) => s.label === 'Plot sizes') ?? { label: 'Plot sizes', value: null };
+---
+
+<article class="card-luxe group relative flex h-full flex-col overflow-hidden" data-category={p.category}>
+  <div class="relative">
+  <a href={`/projects/${p.slug}/`} class="block aspect-[16/10] overflow-hidden" tabindex="-1" aria-hidden="true">
+    <ProjectCover slug={p.slug} name={p.name} category={p.category} />
+  </a>
+  {p.status && <span class="pointer-events-none absolute bottom-3 left-3 max-w-[55%] truncate rounded-full bg-navy-950/80 px-3 py-1 text-xs font-semibold text-gold-300 ring-1 ring-gold-400/40 backdrop-blur">{p.status}</span>}
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    {p.placeholder && <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-gold-700">Sample listing — details to be verified</p>}
+    {p.developer && <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold-700">By {p.developer}</p>}
+    <h3 class="mt-1.5 text-2xl leading-snug">
+      <a href={`/projects/${p.slug}/`} class="after:absolute after:inset-0 hover:text-navy-600">{p.name}</a>
+    </h3>
+    <p class="mt-2 text-sm leading-6 text-navy-700">{p.tagline}</p>
+
+    <dl class="mt-5 grid grid-cols-2 gap-3 text-sm">
+      <div class="rounded-xl bg-navy-50 p-3">
+        <dt class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy-500"><Icon name="pin" size={14} class="text-gold-600" />Location</dt>
+        <dd class="mt-1 font-medium leading-5 text-navy-900">{p.location.area.split(',').slice(0, 2).join(',')}</dd>
+      </div>
+      <div class="rounded-xl bg-navy-50 p-3">
+        <dt class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-navy-500"><Icon name="building" size={14} class="text-gold-600" />{keySpec.label === 'Configuration' ? 'Type' : keySpec.label}</dt>
+        <dd class="mt-1 font-medium leading-5 text-navy-900">{keySpec.value ?? 'On request'}</dd>
+      </div>
+    </dl>
+
+    {
+      p.amenities && p.amenities.length > 0 && (
+        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Amenities">
+          {p.amenities.slice(0, 4).map((a) => (
+            <li class="rounded-full border border-gold-300/70 bg-gold-50 px-2.5 py-1 text-xs font-medium text-navy-800">{a}</li>
+          ))}
+          {p.amenities.length > 4 && <li class="rounded-full px-2 py-1 text-xs font-medium text-navy-500">+{p.amenities.length - 4} more</li>}
+        </ul>
+      )
+    }
+
+    <div class="mt-auto pt-5">
+      <div class="flex items-center justify-between gap-3 border-t border-navy-100 pt-4 text-sm">
+        <span class="flex items-center gap-1.5 text-navy-600"><Icon name="shield" size={16} class="text-gold-600" />RERA: {p.rera.registrationNumber ?? 'to be verified'}</span>
+        <span class="font-serif text-base font-semibold text-navy-900">{priceLabel(p)}</span>
+      </div>
+    </div>
+
+    <div class="relative z-10 mt-5 grid gap-2 sm:grid-cols-2">
+      <a href={`/projects/${p.slug}/`} class="btn btn-outline !min-h-11 !py-2">View details</a>
+      <ContactButton kind="whatsapp" label="Enquire" message={projectMessage(p.name)} location={location} project={p.slug} class="!min-h-11 !py-2" />
+    </div>
+  </div>
+</article>

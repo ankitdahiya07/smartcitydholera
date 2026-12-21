@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import FaqList from '@/components/FaqList.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { faqs } from '@/data/faqs';
+import { breadcrumbSchema, faqSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'FAQs', href: '/faqs/' },
+];
+---
+
+<BaseLayout
+  path="/faqs/"
+  title="Dholera FAQs: RERA, Documents & Site Visits"
+  description="Answers to common questions about Dholera SIR, RERA verification, documents to review, site visits and how this website works."
+  schemas={[breadcrumbSchema(crumbs), faqSchema(faqs)]}
+>
+  <PageHero eyebrow="FAQs" title="Frequently asked questions" intro="Clear answers about Dholera, due diligence and how we work." crumbs={crumbs} />
+  <section class="section">
+    <div class="container-x max-w-4xl">
+      <FaqList items={faqs} />
+      <p class="mt-8 text-sm text-navy-600">Answers are general information, not legal or investment advice.</p>
+    </div>
+  </section>
+  <CtaBand title="Still have a question?" text="Ask us directly and we will reply with verified information." location="faq_cta" />
+</BaseLayout>

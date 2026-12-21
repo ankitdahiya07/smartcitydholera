@@ -1,0 +1,154 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Icon from '@/components/Icon.astro';
+import MapEmbed from '@/components/MapEmbed.astro';
+import ReraBox from '@/components/ReraBox.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { site } from '@/config/site';
+import { breadcrumbSchema } from '@/lib/schema';
+import { generalMessage } from '@/lib/whatsapp';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About Dholera', href: '/about-dholera/' },
+];
+
+const facts = [
+  ['Region type', 'Special Investment Region (SIR), notified under the Gujarat Special Investment Region Act, 2009'],
+  ['Location', 'Dholera taluka, Ahmedabad district, Gujarat, India'],
+  ['Distance from Ahmedabad', 'Roughly 100 km (varies by route)'],
+  ['Planned area', 'Commonly cited as about 920 sq km across 22 villages — confirm against the notified plan'],
+  ['Programme', 'Linked to the Delhi–Mumbai Industrial Corridor (DMIC)'],
+  ['Planning authority', 'Dholera Special Investment Region Development Authority (DSIRDA)'],
+];
+
+const zones = [
+  'Residential', 'City centre / commercial', 'Industrial', 'Logistics', 'Knowledge & IT', 'Public facilities',
+  'Green space', 'Recreation, sports & entertainment', 'Tourism & resorts', 'Solar park', 'High-access corridor',
+  'Strategic infrastructure', 'Agriculture', 'Village buffer',
+];
+
+const themes = [
+  { icon: 'road', title: 'Connectivity', text: 'Planned links include the Ahmedabad–Dholera expressway and rail and road upgrades. Construction status varies by project.' },
+  { icon: 'plane', title: 'Aviation', text: 'An international airport has been planned for the region. Check the current operational status with official sources.' },
+  { icon: 'factory', title: 'Industry', text: 'Industrial and semiconductor investments have been publicly announced. Timelines and scale are set by the companies and government.' },
+  { icon: 'water', title: 'Utilities', text: 'The master plan provides for planned water, power and drainage networks. Delivery is phased over time.' },
+  { icon: 'building', title: 'Land-use zones', text: 'The plan separates residential, commercial, industrial and green zones. Permitted use depends on the zone.' },
+  { icon: 'leaf', title: 'Sustainability goals', text: 'Planning documents describe sustainability and renewable-energy objectives. Verify specifics in the official plan.' },
+] as const;
+---
+
+<BaseLayout
+  path="/about-dholera/"
+  title="About Dholera SIR: Location, Planning & Infrastructure"
+  description="Neutral overview of Dholera Special Investment Region in Gujarat: location, planning authority, infrastructure themes and what to verify before visiting."
+  whatsappMessage={generalMessage()}
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    eyebrow="Inside Dholera"
+    title="Dholera Special Investment Region, in plain English"
+    intro="A neutral overview of the planned region — what it is, who governs it and how to research it responsibly."
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="prose-content">
+        <h2 class="!mt-0">Overview</h2>
+        <p>
+          Dholera is a Special Investment Region in Gujarat, planned as a greenfield smart city and industrial region. It is
+          associated with the Delhi–Mumbai Industrial Corridor programme and is governed by a dedicated development authority.
+          Because it is planned from scratch, land use, roads and utilities are set out in a master plan, and delivery happens in phases.
+        </p>
+        <p>
+          Public announcements about infrastructure and industry change over time. Treat any single article, advertisement or
+          agent claim — including ours — as a starting point and confirm it with the authority.
+        </p>
+        <blockquote>
+          This website is independent. It is not operated by the Government of Gujarat or DSIRDA. Last reviewed: {site.contentReviewed}.
+        </blockquote>
+      </div>
+
+      <div class="card-luxe overflow-hidden self-start">
+        <h2 class="bg-navy-900 px-6 py-4 font-sans text-base font-semibold text-white">Key facts</h2>
+        <dl class="divide-y divide-navy-100">
+          {
+            facts.map(([k, v]) => (
+              <div class="grid gap-1 px-6 py-4 sm:grid-cols-[10rem_1fr]">
+                <dt class="text-sm font-semibold text-navy-900">{k}</dt>
+                <dd class="text-sm leading-6 text-navy-700">{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section defer-render bg-navy-50">
+    <div class="container-x">
+      <SectionHeading eyebrow="Infrastructure themes" title="What is planned — and why status matters" intro="These themes appear in public planning and announcements. Always check whether each item is proposed, under construction or complete." />
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          themes.map((t) => (
+            <div class="card-luxe p-7">
+              <span class="icon-tile"><Icon name={t.icon} size={24} /></span>
+              <h3 class="mt-5 text-xl">{t.title}</h3>
+              <p class="mt-2 text-sm leading-6 text-navy-700">{t.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section defer-render">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Know your zone"
+        title="Land-use zones in the master plan"
+        intro="Dholera's master plan divides land into zones, and what you may build depends on the zone. Ask for the zone and Town Planning (TP) scheme of any plot, and confirm permitted use and development controls in the official plan."
+      />
+      <ul class="mt-8 flex flex-wrap gap-3" aria-label="Commonly referenced zones">
+        {
+          zones.map((z) => (
+            <li class="rounded-full border border-navy-200 bg-white px-4 py-2 text-sm font-medium text-navy-800 shadow-sm">{z}</li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 max-w-2xl text-sm leading-6 text-navy-600">
+        Zone names are commonly used labels and may differ from the official plan. We do not quote FSI or permitted-use details here — please check them with the authority.
+      </p>
+    </div>
+  </section>
+
+  <section class="section defer-render bg-navy-50">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <SectionHeading eyebrow="Location" title="Where Dholera is" intro="The map shows the approximate area of Dholera SIR. Project-specific locations are shared on enquiry." />
+      </div>
+      <MapEmbed query={site.mapCentre.query} lat={site.mapCentre.lat} lng={site.mapCentre.lng} title="Map of Dholera SIR, Gujarat" location="about_map" approximate />
+    </div>
+  </section>
+
+  <section class="section defer-render">
+    <div class="container-x grid items-start gap-10 lg:grid-cols-2">
+      <div class="prose-content">
+        <h2 class="!mt-0">Researching responsibly</h2>
+        <ul>
+          <li>Read the official master plan and notifications published by the authority.</li>
+          <li>Verify any project's <a href="/blog/how-to-verify-rera-registration-gujarat/">RERA registration</a>.</li>
+          <li>Follow our <a href="/blog/dholera-plot-due-diligence-checklist/">due diligence checklist</a> and consult a property lawyer.</li>
+          <li>Visit the site and compare more than one option.</li>
+        </ul>
+        <p>No one can guarantee future prices or returns. Make decisions based on your own circumstances and professional advice.</p>
+      </div>
+      <ReraBox />
+    </div>
+  </section>
+
+  <CtaBand location="about_cta" />
+</BaseLayout>

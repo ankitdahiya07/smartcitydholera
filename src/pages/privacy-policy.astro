@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/config/site';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Privacy Policy', href: '/privacy-policy/' },
+];
+const updated = '18 December 2026';
+const legal = site.legalName.includes('PLACEHOLDER') ? site.name : site.legalName;
+---
+
+<BaseLayout
+  path="/privacy-policy/"
+  title="Privacy Policy"
+  description="How Smart City Dholera handles enquiries, analytics cookies and third-party services such as WhatsApp, Google Maps and Google Analytics."
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero title="Privacy Policy" intro={`Last updated: ${updated}`} crumbs={crumbs} />
+  <section class="section">
+    <div class="container-x">
+      <div class="prose-content">
+        <p>
+          This policy explains how {legal} ("we", "us") handles information on {site.domain}. We have tried to keep it short and accurate to how this website actually works.
+        </p>
+
+        <h2>1. Information we do not collect on this website</h2>
+        <p>
+          This website has no user accounts and no database. The enquiry form does not send your details to our servers. Instead it opens WhatsApp with a message pre-filled from what you typed.
+        </p>
+
+        <h2>2. Information you share with us</h2>
+        <p>
+          If you press "send" in WhatsApp, or contact us by phone or email, we receive the details you choose to share (for example name, phone number and the project you are interested in). We use them only to respond to your enquiry, arrange site visits and share project information you asked for. WhatsApp, your phone carrier and your email provider process that information under their own terms.
+        </p>
+
+        <h2>3. Analytics</h2>
+        <p>
+          If analytics is enabled, we use Google Analytics 4 to understand which pages and enquiry buttons (WhatsApp, phone, email, brochure and map clicks) are used. It is switched off until you accept analytics in the banner. If you decline, Google Analytics is not loaded. Your choice is stored in your browser's local storage so we do not ask again. We do not send your name, phone number or message to Google Analytics.
+        </p>
+
+        <h2>4. Third-party services</h2>
+        <ul>
+          <li><strong>Google Maps:</strong> loaded only when you press "Load interactive map". Google then processes your visit under its own privacy policy.</li>
+          <li><strong>WhatsApp (Meta):</strong> used when you click a WhatsApp link or the floating button.</li>
+          <li><strong>Cloudflare:</strong> hosts this website and may process technical data such as IP address and request logs for security and delivery.</li>
+        </ul>
+
+        <h2>5. Cookies and local storage</h2>
+        <p>
+          We set no cookies ourselves. Google Analytics may set cookies only after you accept. We store your analytics choice in local storage.
+        </p>
+
+        <h2>6. Retention and your rights</h2>
+        <p>
+          We keep enquiry messages for as long as needed to handle your request and meet legal obligations. Subject to applicable law, including India's Digital Personal Data Protection Act, 2023, you may ask us to access, correct or delete personal information we hold about you, or to withdraw consent, by contacting us below.
+        </p>
+
+        <h2>7. Children</h2>
+        <p>This website is intended for adults and is not directed at children.</p>
+
+        <h2>8. Changes</h2>
+        <p>We may update this policy and will change the "last updated" date when we do.</p>
+
+        <h2>9. Contact</h2>
+        <p>
+          Email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> or <a href={`mailto:${site.contact.emailSecondary}`}>{site.contact.emailSecondary}</a>, or call <a href={`tel:${site.contact.phoneE164}`}>{site.contact.phoneDisplay}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

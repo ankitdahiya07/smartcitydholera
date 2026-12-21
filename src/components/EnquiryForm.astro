@@ -1,0 +1,125 @@
+---
+/**
+ * Enquiry / site-visit form. No backend: on submit it opens WhatsApp with a pre-filled message,
+ * so the visitor's details go straight to the business and nothing is stored on this site.
+ */
+import Icon from './Icon.astro';
+import { getProjects } from '@/lib/projects';
+import { site } from '@/config/site';
+
+interface Props {
+  /** Pre-select a project (slug) or "site-visit". */
+  defaultInterest?: string;
+  location: string;
+  id?: string;
+}
+const { defaultInterest = 'general', location, id = 'enquiry' } = Astro.props;
+const projects = getProjects();
+---
+
+<form
+  id={id}
+  class="enquiry-form card-luxe space-y-5 p-5 sm:p-8"
+  data-wa-number={site.contact.whatsappNumber}
+  data-location={location}
+  data-projects={JSON.stringify(Object.fromEntries(projects.map((p) => [p.slug, p.name])))}
+  novalidate
+>
+  <div>
+    <h2 class="text-2xl">Send an enquiry</h2>
+    <p class="mt-1 text-sm leading-6 text-navy-700">
+      Fill in your details and we'll open WhatsApp with your message ready to send. Nothing is stored on this website.
+    </p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label class="label" for={`${id}-name`}>Full name <span class="text-red-700" aria-hidden="true">*</span></label>
+      <input class="field" id={`${id}-name`} name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" />
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="name" role="alert">Please enter your name.</p>
+    </div>
+    <div>
+      <label class="label" for={`${id}-phone`}>Mobile number <span class="text-red-700" aria-hidden="true">*</span></label>
+      <input class="field" id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="e.g. 98765 43210" maxlength="20" />
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="phone" role="alert">Please enter a valid mobile number.</p>
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label class="label" for={`${id}-interest`}>I am interested in</label>
+      <select class="field" id={`${id}-interest`} name="interest">
+        <option value="general" selected={defaultInterest === 'general'}>General Dholera information</option>
+        <option value="site-visit" selected={defaultInterest === 'site-visit'}>Booking a site visit</option>
+        {projects.map((p) => <option value={p.slug} selected={defaultInterest === p.slug}>{p.name}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="label" for={`${id}-date`}>Preferred visit date <span class="font-normal text-navy-500">(optional)</span></label>
+      <input class="field" id={`${id}-date`} name="date" type="date" />
+    </div>
+  </div>
+
+  <div>
+    <label class="label" for={`${id}-message`}>Message <span class="font-normal text-navy-500">(optional)</span></label>
+    <textarea class="field" id={`${id}-message`} name="message" rows="3" maxlength="400" placeholder="Tell us what you would like to know."></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-wa w-full sm:w-auto">
+    <Icon name="whatsapp" size={20} />
+    Continue on WhatsApp
+  </button>
+  <p class="text-xs leading-5 text-navy-500">
+    By continuing you agree to be contacted about your enquiry. See our <a class="underline" href="/privacy-policy/">Privacy Policy</a>.
+  </p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.enquiry-form').forEach((form) => {
+    const projectNames: Record<string, string> = JSON.parse(form.dataset.projects || '{}');
+    const show = (field: string, on: boolean) => {
+      form.querySelector(`[data-error-for="${field}"]`)?.classList.toggle('hidden', !on);
+      form.querySelector(`[name="${field}"]`)?.setAttribute('aria-invalid', String(on));
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const interest = String(data.get('interest') || 'general');
+      const date = String(data.get('date') || '');
+      const note = String(data.get('message') || '').trim();
+
+      const nameOk = name.length >= 2;
+      const digits = phone.replace(/\D/g, '');
+      const phoneOk = digits.length >= 10 && digits.length <= 15;
+      show('name', !nameOk);
+      show('phone', !phoneOk);
+      if (!nameOk) return form.querySelector<HTMLInputElement>('[name="name"]')?.focus();
+      if (!phoneOk) return form.querySelector<HTMLInputElement>('[name="phone"]')?.focus();
+
+      const subject =
+        interest === 'site-visit'
+          ? 'booking a site visit in Dholera'
+          : interest === 'general'
+            ? 'Dholera property options'
+            : projectNames[interest] || interest;
+      const lines = [
+        `Hello, my name is ${name}.`,
+        `I am interested in ${subject}.`,
+        date ? `Preferred site visit date: ${date}.` : '',
+        note ? `Message: ${note}` : '',
+        `Please contact me on ${phone}.`,
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${form.dataset.waNumber}?text=${encodeURIComponent(lines.join(' '))}`;
+      window.trackLead?.('enquiry_form_submit', {
+        location: form.dataset.location,
+        project: interest === 'general' || interest === 'site-visit' ? undefined : interest,
+        intent: interest === 'site-visit' || date ? 'site_visit' : 'enquiry',
+      });
+      window.open(url, '_blank', 'noopener');
+    });
+  });
+</script>

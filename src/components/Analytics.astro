@@ -1,0 +1,38 @@
+---
+/**
+ * Google Analytics 4 with Consent Mode.
+ *  - Disabled entirely unless PUBLIC_GA_MEASUREMENT_ID is set.
+ *  - gtag.js is only downloaded after the visitor accepts analytics (better privacy + Core Web Vitals).
+ *  - Lead events are fired from `data-track*` attributes (see src/scripts/analytics.ts).
+ */
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
+const enabled = !!gaId && /^G-[A-Z0-9]+$/.test(gaId);
+---
+
+<div id="analytics-root" data-ga-id={enabled ? gaId : ''} hidden></div>
+
+{
+  enabled && (
+    <div
+      id="consent-banner"
+      role="dialog"
+      aria-labelledby="consent-title"
+      aria-describedby="consent-desc"
+      class="fixed inset-x-3 bottom-24 z-50 mx-auto hidden max-w-xl rounded-2xl border border-navy-100 bg-white p-5 shadow-lift sm:bottom-6 sm:left-6 sm:right-auto"
+    >
+      <h2 id="consent-title" class="font-sans text-base font-semibold">Analytics cookies</h2>
+      <p id="consent-desc" class="mt-1 text-sm leading-6 text-navy-700">
+        We use Google Analytics to understand which pages and enquiry buttons are useful. It is only enabled if you accept. See our{' '}
+        <a class="underline decoration-gold-500 underline-offset-2" href="/privacy-policy/">Privacy Policy</a>.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" id="consent-accept" class="btn btn-navy !min-h-11 !py-2">Accept</button>
+        <button type="button" id="consent-decline" class="btn btn-outline !min-h-11 !py-2">Decline</button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import '@/scripts/analytics';
+</script>

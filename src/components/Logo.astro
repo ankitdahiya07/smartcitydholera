@@ -1,0 +1,23 @@
+---
+/** Original wordmark: a gold grid-city mark + serif name. */
+interface Props { light?: boolean; class?: string }
+const { light = false, class: className = '' } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-3', className]}>
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <rect width="40" height="40" rx="9" fill={light ? '#c9a24b' : '#0b1f3a'} />
+    <g fill="none" stroke={light ? '#0b1f3a' : '#c9a24b'} stroke-width="1.6" stroke-linejoin="round">
+      <path d="M20 7 33 14v12L20 33 7 26V14z" />
+      <path d="M20 7v26M7 14l26 12M33 14 7 26" opacity=".7" />
+    </g>
+  </svg>
+  <span class="leading-none">
+    <span class:list={['block font-serif text-lg font-bold tracking-tight sm:text-xl', light ? 'text-white' : 'text-navy-900']}>
+      Smart City Dholera
+    </span>
+    <span class:list={['mt-1 block text-[0.65rem] font-semibold uppercase tracking-[0.2em]', light ? 'text-gold-400' : 'text-gold-700']}>
+      Inside Dholera
+    </span>
+  </span>
+</span>

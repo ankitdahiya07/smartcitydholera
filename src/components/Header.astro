@@ -1,0 +1,131 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import ContactButton from './ContactButton.astro';
+import { nav, site } from '@/config/site';
+import { siteVisitMessage } from '@/lib/whatsapp';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<div class="hidden bg-navy-950 text-xs text-navy-200 md:block">
+  <div class="container-x flex h-9 items-center justify-between">
+    <p class="flex items-center gap-2"><span class="inline-block h-1.5 w-1.5 rounded-full bg-gold-400"></span>Invest inside Dholera · Guided site visits {site.contact.hours}</p>
+    <div class="flex items-center gap-5">
+      <a class="flex items-center gap-1.5 hover:text-gold-300" href={`tel:${site.contact.phoneE164}`} data-track="phone_click" data-track-location="topbar"><Icon name="phone" size={14} />{site.contact.phoneDisplay}</a>
+      <a class="flex items-center gap-1.5 hover:text-gold-300" href={`mailto:${site.contact.email}`} data-track="email_click" data-track-location="topbar"><Icon name="mail" size={14} />{site.contact.email}</a>
+    </div>
+  </div>
+</div>
+<header class="sticky top-0 z-40 border-b border-gold-500/20 bg-white/90 shadow-[0_8px_30px_-12px_rgb(11_31_58/0.18)] backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
+  <div class="container-x flex h-16 items-center justify-between gap-4 lg:h-20">
+    <a href="/" class="rounded-lg" aria-label={`${site.name} — home`}>
+      <Logo />
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'relative rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-navy-600',
+                  isActive(item.href) ? 'text-navy-900 after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-500' : 'text-navy-700',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={`tel:${site.contact.phoneE164}`}
+        class="hidden items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-navy-800 hover:text-navy-600 xl:inline-flex"
+        data-track="phone_click"
+        data-track-location="header"
+      >
+        <Icon name="phone" size={18} />
+        {site.contact.phoneDisplay}
+      </a>
+      <ContactButton
+        kind="whatsapp"
+        variant="gold"
+        label="Book Site Visit"
+        message={siteVisitMessage()}
+        location="header"
+        intent="site_visit"
+        class="hidden !min-h-11 !py-2 sm:inline-flex"
+      />
+      <button
+        type="button"
+        id="menu-toggle"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-navy-200 text-navy-900 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <span data-icon-open><Icon name="menu" size={22} /></span>
+        <span data-icon-close hidden><Icon name="close" size={22} /></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="border-t border-navy-100 bg-white lg:hidden" hidden>
+    <nav aria-label="Mobile" class="container-x py-4">
+      <ul class="grid gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-12 items-center rounded-lg px-3 text-base font-medium',
+                  isActive(item.href) ? 'bg-navy-50 text-navy-900' : 'text-navy-700 hover:bg-navy-50',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <ContactButton kind="whatsapp" variant="gold" label="Book Site Visit" message={siteVisitMessage()} location="mobile_menu" intent="site_visit" block />
+        <ContactButton kind="phone" location="mobile_menu" block />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-toggle') as HTMLButtonElement | null;
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    const open = btn.querySelector('[data-icon-open]') as HTMLElement;
+    const close = btn.querySelector('[data-icon-close]') as HTMLElement;
+    const set = (expanded: boolean) => {
+      btn.setAttribute('aria-expanded', String(expanded));
+      btn.setAttribute('aria-label', expanded ? 'Close menu' : 'Open menu');
+      menu.hidden = !expanded;
+      open.hidden = expanded;
+      close.hidden = !expanded;
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        btn.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && set(false));
+  }
+</script>

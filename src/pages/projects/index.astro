@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { getProjects } from '@/lib/projects';
+import { breadcrumbSchema } from '@/lib/schema';
+import { site } from '@/config/site';
+
+const projects = getProjects();
+const developers = [...new Set(projects.map((p) => p.developer).filter((d): d is string => !!d))];
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Projects', href: '/projects/' },
+];
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: projects.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/projects/${p.slug}/`, site.url).toString(),
+    name: p.name,
+  })),
+};
+---
+
+<BaseLayout
+  path="/projects/"
+  title="Projects Inside Dholera: Apartments, Villas & Plots"
+  description="Dholera projects by GAP Group, Seksaria Group, Gohil Developers, SmartHomes and 7 Oak: apartments, villas and plots. Request brochures, check RERA status and book a site visit."
+  schemas={[breadcrumbSchema(crumbs), itemList]}
+>
+  <PageHero eyebrow="Inside Dholera" title="Projects inside Dholera" intro="Invest inside Dholera with GAP Group, Seksaria Group, Gohil Developers, SmartHomes and 7 Oak. Filter by developer. Prices and RERA numbers appear only once verified." crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container-x">
+      {
+        developers.length > 1 && (
+          <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by developer" id="project-filters">
+            <button type="button" class="btn btn-navy !min-h-11 !py-2" data-filter="all" aria-pressed="true">All</button>
+            {developers.map((c) => (
+              <button type="button" class="btn btn-outline !min-h-11 !py-2" data-filter={c} aria-pressed="false">{c}</button>
+            ))}
+          </div>
+        )
+      }
+      <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div class="grid gap-8 md:grid-cols-2" id="project-grid">
+        {projects.map((p) => <div data-item={p.developer}><ProjectCard project={p} location="project_list" /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Not sure which project suits you?" text="Tell us your requirement and we will share only the options that match, along with their documents." location="projects_cta" />
+</BaseLayout>
+
+<script>
+  const wrap = document.getElementById('project-filters');
+  const items = document.querySelectorAll<HTMLElement>('[data-item]');
+  const status = document.getElementById('filter-status');
+  wrap?.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-filter]');
+    if (!btn) return;
+    const f = btn.dataset.filter!;
+    wrap.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
+      const on = b === btn;
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.toggle('btn-navy', on);
+      b.classList.toggle('btn-outline', !on);
+    });
+    let shown = 0;
+    items.forEach((el) => {
+      const show = f === 'all' || el.dataset.item === f;
+      el.hidden = !show;
+      if (show) shown++;
+    });
+    if (status) status.textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
+  });
+</script>

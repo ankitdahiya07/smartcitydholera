@@ -1,0 +1,25 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  intro?: string;
+  eyebrow?: string;
+  crumbs: { name: string; href: string }[];
+}
+const { title, intro, eyebrow, crumbs } = Astro.props;
+---
+
+<section class="on-dark relative isolate overflow-hidden bg-navy-950 text-white">
+  <div class="aurora aurora-1 -right-24 -top-32 h-96 w-96 bg-gold-500/25" aria-hidden="true"></div>
+  <div class="aurora aurora-2 -left-32 bottom-0 h-80 w-80 bg-navy-500/40" aria-hidden="true"></div>
+  <div class="grid-fade absolute inset-0" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent" aria-hidden="true"></div>
+  <div class="container-x relative py-14 sm:py-20 lg:py-24">
+    <Breadcrumbs items={crumbs} dark />
+    {eyebrow && <p class="eyebrow mt-8">{eyebrow}</p>}
+    <h1 class:list={['max-w-3xl text-4xl font-semibold text-white sm:text-5xl lg:text-6xl', !eyebrow && 'mt-8']}>{title}</h1>
+    {intro && <p class="mt-5 max-w-2xl text-base leading-7 text-navy-200 sm:text-lg">{intro}</p>}
+    <div class="gold-rule mt-8"></div>
+  </div>
+</section>

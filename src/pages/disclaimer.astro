@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/config/site';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Disclaimer', href: '/disclaimer/' },
+];
+const updated = '18 December 2026';
+---
+
+<BaseLayout
+  path="/disclaimer/"
+  title="Disclaimer"
+  description="Important information about Smart City Dholera: not a government website, no guaranteed returns, RERA verification and use of information."
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero title="Disclaimer" intro={`Last updated: ${updated}`} crumbs={crumbs} />
+  <section class="section">
+    <div class="container-x">
+      <div class="prose-content">
+        <h2>Independent website</h2>
+        <p>
+          {site.domain} is an independent promotional website. It is not an official website of the Government of India, the Government of Gujarat, the Dholera Special Investment Region Development Authority (DSIRDA), Gujarat RERA or any other authority. Names of authorities and programmes are used only to describe them.
+        </p>
+
+        <h2>Information is indicative</h2>
+        <p>
+          Content about Dholera is compiled from public sources and may be incomplete or out of date. Plans, timelines, infrastructure status and regulations change. Project details are summarised from material published by the respective developers and have not been independently verified unless stated. Project names and trademarks belong to their owners. Images and illustrations are artistic and not to scale. Nothing on this website is an offer, invitation or contract. Please confirm all details with the relevant authority and in written project documents.
+        </p>
+
+        <h2>No investment, legal or tax advice</h2>
+        <p>
+          We do not provide investment, legal, financial or tax advice. We do not promise or guarantee any return, price appreciation, rental income or resale value. Property values can go down as well as up. Consult qualified professionals before making a decision.
+        </p>
+
+        <h2>RERA and approvals</h2>
+        <p>
+          Where a RERA registration number is shown, it should be independently verified on the official Gujarat RERA portal. If a number or approval is not shown, it has not yet been verified by us, and you should not assume it exists. Always review title documents, approvals and layouts with your own lawyer.
+        </p>
+
+        <h2>Prices and availability</h2>
+        <p>
+          Prices, availability and terms are shown only when verified and are subject to change without notice. Where a price is not shown, it is available on request and will be confirmed in writing.
+        </p>
+
+        <h2>Third-party links</h2>
+        <p>
+          Links to third-party sites (including Google Maps and Gujarat RERA) are provided for convenience. We are not responsible for their content.
+        </p>
+
+        <h2>Limitation of liability</h2>
+        <p>
+          To the extent permitted by law, we are not liable for any loss arising from reliance on information on this website. Use of this website is at your own risk.
+        </p>
+
+        <h2>Contact</h2>
+        <p>Questions about this disclaimer? Email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

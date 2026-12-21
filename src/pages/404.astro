@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { nav } from '@/config/site';
+---
+
+<BaseLayout path="/404/" title="Page not found" description="The page you are looking for could not be found." noindex>
+  <section class="section">
+    <div class="container-x max-w-2xl text-center">
+      <p class="eyebrow justify-center">Error 404</p>
+      <h1 class="text-4xl sm:text-5xl">Page not found</h1>
+      <p class="mt-4 text-lg text-navy-700">The page may have moved or never existed. Try one of these instead.</p>
+      <ul class="mt-8 flex flex-wrap justify-center gap-3">
+        {nav.map((i) => <li><a class="btn btn-outline" href={i.href}>{i.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

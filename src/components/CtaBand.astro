@@ -1,0 +1,34 @@
+---
+import ContactButton from './ContactButton.astro';
+import { siteVisitMessage } from '@/lib/whatsapp';
+
+interface Props { title?: string; text?: string; location: string }
+const {
+  title = 'Step inside Dholera.',
+  text = 'See the city being built, from the inside. Tell us what you are looking for and we will share brochures, verified details and site-visit dates.',
+  location,
+} = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-navy-950 py-6">
+  <div class="container-x">
+    <div class="on-dark relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 px-6 py-12 ring-1 ring-gold-400/30 sm:px-12 sm:py-14">
+      <div class="aurora aurora-1 -right-20 -top-24 h-80 w-80 bg-gold-500/30" aria-hidden="true"></div>
+      <div class="grid-fade absolute inset-0 opacity-70" aria-hidden="true"></div>
+      <svg class="absolute -bottom-24 -left-24 h-72 w-72 text-gold-400/20" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="100" cy="100" r="40" /><circle cx="100" cy="100" r="65" /><circle cx="100" cy="100" r="90" />
+      </svg>
+      <div class="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-semibold text-white sm:text-4xl">{title}</h2>
+          <p class="mt-3 text-base leading-7 text-navy-200 sm:text-lg">{text}</p>
+        </div>
+        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <ContactButton kind="whatsapp" variant="gold" label="Book a site visit" message={siteVisitMessage()} location={location} intent="site_visit" />
+          <ContactButton kind="phone" variant="outline-light" label="Call us" location={location} />
+          <ContactButton kind="email" variant="outline-light" location={location} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

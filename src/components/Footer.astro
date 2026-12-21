@@ -1,0 +1,95 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, legalNav, site } from '@/config/site';
+import { getProjects } from '@/lib/projects';
+import { mailUrl, telUrl } from '@/lib/whatsapp';
+
+const year = new Date().getFullYear();
+const a = site.address;
+const clean = (v: string) => (v.includes('PLACEHOLDER') ? '' : v);
+const addressLines = [clean(a.street), clean(a.locality), `${a.city}, ${a.region} ${clean(a.postalCode)}`.trim()].filter(Boolean);
+---
+
+<footer class="on-dark relative bg-navy-950 text-navy-200"><div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/60 to-transparent" aria-hidden="true"></div>
+  <div class="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <Logo light />
+      <p class="mt-4 max-w-xs text-sm leading-6 text-navy-300">
+        An independent promotional website for Dholera property enquiries. We share information and arrange site visits;
+        we do not provide legal or investment advice.
+      </p>
+    </div>
+
+    <nav aria-label="Footer navigation">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-widest text-gold-400">Explore</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {nav.map((i) => <li><a class="hover:text-white" href={i.href}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Projects">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-widest text-gold-400">Projects</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {getProjects().map((p) => <li><a class="hover:text-white" href={`/projects/${p.slug}/`}>{p.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-widest text-gold-400">Contact</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li class="flex gap-3">
+          <Icon name="phone" size={18} class="mt-0.5 shrink-0 text-gold-400" />
+          <a class="hover:text-white" href={telUrl()} data-track="phone_click" data-track-location="footer">{site.contact.phoneDisplay}</a>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="mail" size={18} class="mt-0.5 shrink-0 text-gold-400" />
+          <span class="flex flex-col gap-1">
+            {[site.contact.email, site.contact.emailSecondary].filter(Boolean).map((m) => (
+              <a class="break-all hover:text-white" href={mailUrl()} data-track="email_click" data-track-location="footer">{m}</a>
+            ))}
+          </span>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="pin" size={18} class="mt-0.5 shrink-0 text-gold-400" />
+          <address class="not-italic leading-6">
+            {addressLines.map((l) => <span class="block">{l}</span>)}
+          </address>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="clock" size={18} class="mt-0.5 shrink-0 text-gold-400" />
+          <span>{site.contact.hours}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-x space-y-4 py-8 text-xs leading-6 text-navy-300">
+      <p>
+        <strong class="text-navy-100">RERA:</strong>
+        {
+          site.registrations.reraAgentNumber
+            ? `Gujarat RERA agent registration no. ${site.registrations.reraAgentNumber}. `
+            : 'Business RERA registration details will be displayed here once verified. '
+        }
+        Verify any project's registration on the official
+        <a class="text-gold-400 underline underline-offset-2 hover:text-gold-300" href={site.officialLinks.gujrera} target="_blank" rel="noopener noreferrer">Gujarat RERA website</a>
+        before making a decision.
+      </p>
+      <p>
+        <strong class="text-navy-100">Disclaimer:</strong>
+        This website is not an official website of the Government of Gujarat or the Dholera Special Investment Region Development
+        Authority (DSIRDA). Information is indicative, subject to change and not an offer or invitation to invest. Please read our
+        <a class="text-gold-400 underline underline-offset-2 hover:text-gold-300" href="/disclaimer/">full disclaimer</a>.
+      </p>
+      <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {year} {site.name}. All rights reserved.</p>
+        <ul class="flex gap-5">
+          {legalNav.map((i) => <li><a class="hover:text-white" href={i.href}>{i.label}</a></li>)}
+          <li><a class="hover:text-white" href="/sitemap-index.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

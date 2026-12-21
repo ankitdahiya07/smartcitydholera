@@ -1,0 +1,63 @@
+---
+/**
+ * Google Maps integration (no API key). The interactive map loads only when the visitor asks for it —
+ * this keeps third-party code out of the initial page load (Core Web Vitals) and avoids contacting Google
+ * until the visitor chooses to. A direct "Open in Google Maps" link is always available.
+ */
+import Icon from './Icon.astro';
+import { mapsEmbedUrl, mapsSearchUrl } from '@/lib/whatsapp';
+
+interface Props {
+  query: string;
+  lat?: number | null;
+  lng?: number | null;
+  title: string;
+  location: string;
+  approximate?: boolean;
+  class?: string;
+}
+const { query, lat = null, lng = null, title, location, approximate = false, class: className = '' } = Astro.props;
+---
+
+<figure class:list={['map-embed overflow-hidden rounded-2xl border border-navy-100 bg-navy-50 shadow-card', className]} data-src={mapsEmbedUrl(query, lat, lng)} data-title={title}>
+  <div class="map-frame relative aspect-[4/3] w-full sm:aspect-[16/9]">
+    <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-navy-900 to-navy-700 p-6 text-center text-white">
+      <div class="bg-grid-gold absolute inset-0" aria-hidden="true"></div>
+      <Icon name="pin" size={36} class="relative text-gold-400" />
+      <p class="relative max-w-sm text-sm leading-6 text-navy-100">{title}</p>
+      <button type="button" class="map-load btn btn-gold relative !min-h-11 !py-2" data-track="map_load" data-track-location={location}>
+        Load interactive map
+      </button>
+    </div>
+  </div>
+  <figcaption class="flex flex-col gap-2 border-t border-navy-100 bg-white p-4 text-sm text-navy-700 sm:flex-row sm:items-center sm:justify-between">
+    <span>{approximate ? 'Approximate area shown. Exact site location is shared on enquiry.' : 'Map data © Google.'}</span>
+    <a
+      href={mapsSearchUrl(query, lat, lng)}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 font-semibold text-navy-700 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-900"
+      data-track="map_click"
+      data-track-location={location}
+    >
+      <Icon name="external" size={16} /> Open in Google Maps
+    </a>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('figure.map-embed').forEach((fig) => {
+    const btn = fig.querySelector<HTMLButtonElement>('.map-load');
+    const frame = fig.querySelector<HTMLElement>('.map-frame');
+    btn?.addEventListener('click', () => {
+      if (!frame) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = fig.dataset.src ?? '';
+      iframe.title = fig.dataset.title ?? 'Map';
+      iframe.className = 'absolute inset-0 h-full w-full border-0';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+    });
+  });
+</script>

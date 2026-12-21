@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf(),
+);
+const fmt = new Intl.DateTimeFormat('en-IN', { dateStyle: 'long', timeZone: 'UTC' });
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+];
+---
+
+<BaseLayout
+  path="/blog/"
+  title="Dholera Guides: RERA, Due Diligence & Site Visits"
+  description="Practical, neutral guides for people researching Dholera property: RERA verification, due diligence checklists and site-visit planning."
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero eyebrow="Blog" title="Dholera guides and articles" intro="Neutral, practical reading to help you research before you buy." crumbs={crumbs} />
+  <section class="section">
+    <div class="container-x grid gap-6 md:grid-cols-2">
+      {
+        posts.map((p) => (
+          <article class="card-luxe relative p-6 sm:p-8">
+            <p class="text-xs font-semibold uppercase tracking-wider text-gold-700">
+              <time datetime={p.data.published.toISOString()}>{fmt.format(p.data.published)}</time> · {p.data.readingMinutes} min read
+            </p>
+            <h2 class="mt-3 text-2xl leading-snug">
+              <a href={`/blog/${p.id}/`} class="after:absolute after:inset-0 hover:text-navy-600">{p.data.title}</a>
+            </h2>
+            <p class="mt-3 text-base leading-7 text-navy-700">{p.data.description}</p>
+            <p class="mt-5 text-sm font-semibold text-navy-700">Read article →</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand location="blog_cta" />
+</BaseLayout>

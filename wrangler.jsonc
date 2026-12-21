@@ -1,0 +1,19 @@
+{
+  // Cloudflare Workers with static assets — no Worker script is needed.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "smartcitydholera",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Serves dist/404.html with a real 404 status for unknown URLs.
+    "not_found_handling": "404-page",
+    // /about-dholera -> /about-dholera/ (matches the trailing-slash canonical URLs).
+    "html_handling": "auto-trailing-slash"
+  },
+  // Uncomment after the domain is added to your Cloudflare account:
+  // "routes": [
+  //   { "pattern": "smartcitydholera.in", "custom_domain": true },
+  //   { "pattern": "www.smartcitydholera.in", "custom_domain": true }
+  // ],
+  "observability": { "enabled": true }
+}

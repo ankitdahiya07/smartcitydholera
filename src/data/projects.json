@@ -1,0 +1,1121 @@
+{
+  "$comment": "Central property data. Facts below are summarised from each developer's public website and are NOT independently verified. Do not add prices, approvals or returns unless you hold current written confirmation. Leave unknown fields null — the site shows 'On request' / 'To be verified'. Project order = display order.",
+  "developers": [
+    {
+      "name": "GAP Group",
+      "summary": "A real estate developer active since 2014 across residential, commercial, industrial and hospitality projects, with offices in Ahmedabad, Surat and Dholera SIR.",
+      "projects": [
+        "aakar-studio-apartments",
+        "akhilam-integrated-township"
+      ]
+    },
+    {
+      "name": "Seksaria Group",
+      "summary": "A Surat-based developer with residential, commercial and hospitality projects in the Dholera SIR Activation Area and in Surat.",
+      "projects": [
+        "shantiban-skylar",
+        "shantiban-dreams",
+        "seksaria-corporate-hotel"
+      ]
+    },
+    {
+      "name": "Gohil Developers",
+      "summary": "An Ahmedabad-based firm focused on residential plotting in Dholera SIR, best known for its Diamond City series of plotted schemes.",
+      "projects": [
+        "diamond-city-7",
+        "crown-residency"
+      ]
+    },
+    {
+      "name": "SmartHomes Infrastructure",
+      "summary": "SmartHomes Infrastructure Pvt. Ltd. was founded in 2015 and works only in Dholera. It describes itself as a CREDAI-registered developer of plotted and villa townships.",
+      "projects": [
+        "dholera-forest-estate",
+        "dholera-expressway-city-v"
+      ]
+    },
+    {
+      "name": "7 Oak Developers",
+      "summary": "Founded in 2012, with offices in Ahmedabad and Dholera, 7 Oak develops gated residential plot townships in and around Dholera SIR.",
+      "projects": [
+        "7-oak-super-city",
+        "7-oak-shangri-la",
+        "7-oak-gateway"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "aakar-studio-apartments",
+      "name": "Aakar",
+      "developer": "GAP Group",
+      "category": "Studio Apartments",
+      "status": "Under construction",
+      "placeholder": false,
+      "featured": true,
+      "tagline": "Fully furnished studio apartments in the Activation Area of Dholera SIR",
+      "summary": "Premium, fully furnished studio apartments for professionals working in Dholera SIR, inside the TP-2A residential area of the Activation Area. The developer offers a managed lease-back option.",
+      "description": [
+        "Aakar is a studio-apartment development by GAP Group in the residential area of Town Planning scheme TP-2A, within the Activation Area of Dholera SIR. It is designed for professionals working in the region, combining fully furnished homes with shared amenities and professionally managed living.",
+        "According to the developer, Aakar sits beside a large public garden and opposite a planned recreational zone, about 4 km from the Tata Electronics semiconductor fab, which is under construction. It is being built in two phases, with 161 units in Phase 1.",
+        "GAP Group offers a lease-back model in which its property-management platform, AGO, leases and maintains the unit for a fixed term, described as 8 years with extension options. Lease income and terms depend on the agreement you sign, so ask for the full terms in writing. Appreciation is not guaranteed."
+      ],
+      "highlights": [
+        "Inside the TP-2A residential area of the Dholera SIR Activation Area",
+        "Fully furnished studio apartments with professionally managed living",
+        "Developer states RERA registration RAA15713 for Phase 1. Phase 2 RERA filing is stated as pending",
+        "Optional lease-back managed by GAP Group's AGO platform (terms per agreement)"
+      ],
+      "amenities": [
+        "Clubhouse",
+        "Swimming pool",
+        "Gym & fitness centre",
+        "Co-working space",
+        "Conference room",
+        "Library",
+        "Cafeteria",
+        "Indoor games",
+        "Housekeeping",
+        "Laundry",
+        "EV charging",
+        "CCTV",
+        "Parking",
+        "Wi-Fi"
+      ],
+      "nearby": [
+        {
+          "place": "ABCD Building (Dholera SIR admin hub)",
+          "distance": "≈ 5 min"
+        },
+        {
+          "place": "Expressway access",
+          "distance": "≈ 5 min"
+        },
+        {
+          "place": "Tata Electronics semiconductor fab",
+          "distance": "≈ 7 min / 4 km"
+        },
+        {
+          "place": "Industrial & logistics zone",
+          "distance": "≈ 10 min"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "GAP Group"
+        },
+        {
+          "label": "Configuration",
+          "value": "Furnished studio apartments"
+        },
+        {
+          "label": "Location",
+          "value": "TP-2A residential area, Activation Area, Dholera SIR"
+        },
+        {
+          "label": "Phases",
+          "value": "2 phases. Phase 1 has 161 units (as stated by the developer)"
+        },
+        {
+          "label": "Status",
+          "value": "Under construction"
+        },
+        {
+          "label": "Possession",
+          "value": "As per RERA timeline (as stated by the developer)"
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Activation Area (TP-2A), Dholera SIR, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Activation Area, Dholera SIR, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "Developer states RAA15713 (Phase 1). To be verified on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from GAP Group's public website and have not been independently verified. Lease-back income, terms and possession dates are set by the developer's agreement. Confirm them in writing before you decide."
+    },
+    {
+      "slug": "shantiban-skylar",
+      "name": "Shantiban Skylar",
+      "developer": "Seksaria Group",
+      "category": "Apartments & Commercial",
+      "status": "Construction started",
+      "placeholder": false,
+      "featured": true,
+      "tagline": "High-rise 2 BHK apartments, studios, shops and offices opposite the Tata Electronics plant",
+      "summary": "A mixed-use high-rise in the Dholera SIR Activation Area with 2 BHK apartments, furnished 1 RK studios, showrooms and office spaces across four towers. The developer states it is RERA approved.",
+      "description": [
+        "Shantiban Skylar is a residential-cum-commercial development by Seksaria Group in the Activation Area of Dholera SIR. According to the developer, it is located opposite the Tata Electronics semiconductor plant and near the 55-metre Agneepath Road.",
+        "The project has four towers. Three residential towers offer 2 BHK apartments, and one tower combines retail shops, showrooms, office spaces and fully furnished 1 RK studio apartments. The developer states the project is RERA approved and that construction has started.",
+        "Listed specifications include two lifts per building, CCTV for common areas, a fire-fighting system, diesel generator backup, EV charging in the parking area, rainwater harvesting and an authority water connection."
+      ],
+      "highlights": [
+        "Opposite the Tata Electronics semiconductor plant (as stated by the developer)",
+        "4 towers: 3 residential (2 BHK) and 1 commercial with studios",
+        "RERA approved and construction started, as stated by the developer",
+        "Inside the Dholera SIR Activation Area, near the 55 m Agneepath Road"
+      ],
+      "amenities": [
+        "Gymnasium",
+        "Indoor games",
+        "Kids' play area",
+        "Library",
+        "AV room",
+        "Conference room",
+        "Multipurpose hall",
+        "Jogging track",
+        "Landscaped gardens",
+        "Sports court",
+        "Senior citizens' seating"
+      ],
+      "nearby": [
+        {
+          "place": "Tata Electronics semiconductor plant",
+          "distance": "Opposite"
+        },
+        {
+          "place": "55 m Agneepath Road",
+          "distance": "Nearby"
+        },
+        {
+          "place": "Ahmedabad–Dholera expressway",
+          "distance": "Good access"
+        },
+        {
+          "place": "Planned Dholera International Airport",
+          "distance": "Close by"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "Seksaria Group"
+        },
+        {
+          "label": "Configuration",
+          "value": "2 BHK apartments · 1 RK studios · shops & offices"
+        },
+        {
+          "label": "Location",
+          "value": "Activation Area, Dholera SIR"
+        },
+        {
+          "label": "Towers",
+          "value": "4 (3 residential, 1 commercial & studio)"
+        },
+        {
+          "label": "Status",
+          "value": "Construction started (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Activation Area, Dholera SIR, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Activation Area, Dholera SIR, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "Developer states RERA approved. Number to be verified on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from Seksaria Group's public website and have not been independently verified. Confirm the RERA number, unit availability, pricing and possession date in writing before you decide."
+    },
+    {
+      "slug": "akhilam-integrated-township",
+      "name": "Akhilam",
+      "developer": "GAP Group",
+      "category": "Integrated Township",
+      "status": "Upcoming. Not yet open for sale",
+      "placeholder": false,
+      "featured": false,
+      "tagline": "A planned integrated township with homes, offices, retail and a Hyatt Place hotel",
+      "summary": "A 42,241 sq m integrated township planned in the Activation Area, opposite the Tata semiconductor fab, bringing homes, offices, co-working, retail and a hotel together. The developer says no part is open for sale yet.",
+      "description": [
+        "Akhilam is GAP Group's integrated township on Final Plot 297 in TP-2A, within the Activation Area of Dholera SIR, opposite the Tata semiconductor fab and along Dholera's waterfront. The 42,241 sq m site has a 30 m main-road frontage and a 20 m side-road frontage.",
+        "The plan brings together Avant (studio and 1 BHK homes), 2 BHK apartments, a business park, a co-working space with food court, a retail, banquet and office block, and Hyatt Place Dholera, arranged around a landscaped central green.",
+        "According to the developer, no part of Akhilam is open for sale yet. Each component will launch separately with its own details. Register your interest and we will share verified information when a component launches."
+      ],
+      "highlights": [
+        "Site secured at DICDL's first land auction (Dec 2023) on a 99-year lease",
+        "Environmental clearance from Gujarat SEIAA (Oct 2025), as stated by the developer",
+        "Construction of the 200-room Hyatt Place Dholera began in Oct 2026, as stated by the developer",
+        "Not yet open for sale. Components launch in phases"
+      ],
+      "amenities": [
+        "Studio & 1 BHK homes (Avant)",
+        "2 BHK apartments",
+        "Business park",
+        "Co-working & food court",
+        "Retail & banquet",
+        "Hyatt Place hotel",
+        "Central green"
+      ],
+      "nearby": [
+        {
+          "place": "Tata semiconductor fab",
+          "distance": "Opposite"
+        },
+        {
+          "place": "Dholera waterfront",
+          "distance": "Alongside"
+        },
+        {
+          "place": "Main road frontage",
+          "distance": "30 m road"
+        },
+        {
+          "place": "Site area",
+          "distance": "42,241 sq m"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "GAP Group"
+        },
+        {
+          "label": "Configuration",
+          "value": "Mixed-use: homes, offices, retail, hotel"
+        },
+        {
+          "label": "Location",
+          "value": "FP 297, TP-2A, Activation Area, Dholera SIR"
+        },
+        {
+          "label": "Site area",
+          "value": "42,241 sq m (99-year lease)"
+        },
+        {
+          "label": "Status",
+          "value": "Under development. Not yet open for sale"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Activation Area (TP-2A), Dholera SIR, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Activation Area, Dholera SIR, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "Not yet launched. RERA details expected per component at launch"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from GAP Group's public website and have not been independently verified. Akhilam is not open for sale according to the developer; any future offering will be subject to its own approvals."
+    },
+    {
+      "slug": "shantiban-dreams",
+      "name": "Shantiban Dreams",
+      "developer": "Seksaria Group",
+      "category": "Apartments",
+      "status": "Delivered (as stated by the developer)",
+      "placeholder": false,
+      "featured": false,
+      "tagline": "2 BHK residences with landscaped amenities in Dholera",
+      "summary": "A 2 BHK residential project by Seksaria Group in Dholera, described by the developer as successfully delivered, with a sample flat, a landscaped layout and a published set of legal documents.",
+      "description": [
+        "Shantiban Dreams is a 2 BHK residential project by Seksaria Group in the Activation Area of Dholera SIR. The developer describes it as successfully delivered and offers a sample flat and a virtual site visit.",
+        "The layout includes a grand entrance gate with security cabin, a central lawn, children's play area, waterbody, jogging track, mini theatre, gymnasium, multipurpose hall and multisport court, along with EV charging and a car-wash area.",
+        "The developer lists the zoning certificate, NA certificate, 7/12 extract, RERA certificate, title clearance certificate and development permission among the project's legal documents. Ask us for copies to review with your lawyer."
+      ],
+      "highlights": [
+        "Ready 2 BHK homes, described as delivered by the developer",
+        "Sample flat and virtual site visit available",
+        "Legal documents listed: zoning, NA, 7/12, RERA, title clearance, development permission",
+        "Landscaped layout with waterbody, central lawn and jogging track"
+      ],
+      "amenities": [
+        "Entrance gate & security",
+        "Central lawn",
+        "Children's play area",
+        "Waterbody",
+        "Acupressure deck",
+        "Jogging track",
+        "Mini theatre",
+        "Gymnasium",
+        "Multipurpose hall",
+        "Indoor games",
+        "Multisport court",
+        "EV charging",
+        "Car-wash area"
+      ],
+      "nearby": [
+        {
+          "place": "Location",
+          "distance": "Activation Area"
+        },
+        {
+          "place": "Seksaria Group site office",
+          "distance": "On site"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "Seksaria Group"
+        },
+        {
+          "label": "Configuration",
+          "value": "2 BHK apartments"
+        },
+        {
+          "label": "Location",
+          "value": "Activation Area, Dholera SIR"
+        },
+        {
+          "label": "Status",
+          "value": "Delivered (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Activation Area, Dholera SIR, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Activation Area, Dholera SIR, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "Developer lists a RERA certificate. Number to be verified on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from Seksaria Group's public website and have not been independently verified. Confirm availability, pricing and documents in writing before you decide."
+    },
+    {
+      "slug": "seksaria-corporate-hotel",
+      "name": "Seksaria Corporate Hotel",
+      "developer": "Seksaria Group",
+      "category": "Hospitality",
+      "status": "Under development",
+      "placeholder": false,
+      "featured": false,
+      "tagline": "A corporate hotel in the Activation Area with The Fern Hotels & Resorts",
+      "summary": "A business hotel planned in the Dholera SIR Activation Area, about 100 m from the Tata Electronics facility, developed by Seksaria Group with The Fern Hotels & Resorts (Series by Marriott).",
+      "description": [
+        "Seksaria Corporate Hotel is a hospitality project by Seksaria Group in the Activation Area of Dholera SIR, aimed at business travellers, corporate teams and long-stay professionals working in the region.",
+        "The developer states that the hotel is being developed in partnership with The Fern Hotels & Resorts, Series by Marriott, and that it will include rooms suited to short and extended corporate stays, a restaurant, and conference and meeting facilities.",
+        "The hotel is under development and the opening date has not been announced. Ask us for current information on any investment or ownership options the developer offers."
+      ],
+      "highlights": [
+        "Developed with The Fern Hotels & Resorts, Series by Marriott (as stated by the developer)",
+        "About 100 m from the Tata Electronics facility",
+        "Walking distance to the Ahmedabad–Dholera expressway",
+        "Opening date to be announced"
+      ],
+      "amenities": [
+        "Business-ready rooms",
+        "Restaurant",
+        "Conference & meeting rooms",
+        "High-speed Wi-Fi",
+        "Long-stay options",
+        "Housekeeping & laundry"
+      ],
+      "nearby": [
+        {
+          "place": "Tata Electronics facility",
+          "distance": "≈ 100 m"
+        },
+        {
+          "place": "Ahmedabad–Dholera expressway",
+          "distance": "Walking distance"
+        },
+        {
+          "place": "Planned Dholera International Airport",
+          "distance": "≈ 15 min"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "Seksaria Group"
+        },
+        {
+          "label": "Configuration",
+          "value": "Corporate hotel"
+        },
+        {
+          "label": "Location",
+          "value": "Activation Area, Dholera SIR"
+        },
+        {
+          "label": "Status",
+          "value": "Under development. Opening date to be announced"
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Activation Area, Dholera SIR, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Activation Area, Dholera SIR, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "To be confirmed"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from Seksaria Group's public website and have not been independently verified. Brand partnership and facilities are as described by the developer."
+    },
+    {
+      "slug": "diamond-city-7",
+      "name": "Diamond City 7",
+      "developer": "Gohil Developers",
+      "category": "Residential Plots",
+      "status": "Ongoing",
+      "placeholder": false,
+      "featured": true,
+      "tagline": "The latest phase of Gohil Developers' Diamond City plotting series in Dholera SIR",
+      "summary": "A residential plotting scheme in Dholera SIR, the newest in Gohil Developers' Diamond City series, with plots described as NA, NOC and title clear.",
+      "description": [
+        "Diamond City 7 is the latest phase of Gohil Developers' Diamond City series, a set of residential plotting schemes in Dholera SIR. The developer describes the plots as NA approved, NOC cleared and title clear, with a plan pass for each plot.",
+        "The layout has internal RCC roads, a compound wall and entrance gate, landscaped gardens, waterbodies, a children's play area and yoga park, and a senior citizens' area, along with several common plots for amenities.",
+        "The project is marketed for its access to the Ahmedabad–Dholera expressway, the Dholera International Airport (under construction) and the Activation Area. Published plot sizes differ between sources, so confirm the exact plot, survey number and RERA number with us before you book."
+      ],
+      "highlights": [
+        "Newest phase of the Diamond City series by Gohil Developers",
+        "Plots described as NA, NOC and title clear, with a plan pass per plot",
+        "Gated layout with RCC roads, gardens, waterbodies and a play area",
+        "Access to the expressway, airport and Activation Area of Dholera SIR"
+      ],
+      "amenities": [
+        "Club house",
+        "24-hour security",
+        "Internal RCC roads",
+        "Compound wall & entrance gate",
+        "Street lights",
+        "Underground drainage",
+        "Landscaped garden",
+        "Waterbodies",
+        "Children's play area",
+        "Yoga park",
+        "Senior citizens' area"
+      ],
+      "nearby": [
+        {
+          "place": "Ahmedabad–Dholera expressway",
+          "distance": "Short drive"
+        },
+        {
+          "place": "Dholera International Airport (under construction)",
+          "distance": "Short drive"
+        },
+        {
+          "place": "Activation Area & ABCD Building",
+          "distance": "Short drive"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "Gohil Developers"
+        },
+        {
+          "label": "Plot sizes",
+          "value": "≈ 150 – 250 sq. yd (to be confirmed)"
+        },
+        {
+          "label": "Location",
+          "value": "Dholera SIR, Gujarat"
+        },
+        {
+          "label": "Approvals",
+          "value": "NA, NOC, title clear (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Dholera SIR, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Dholera SIR, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "Marketing material says RERA registered. Number to be verified on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Gohil Developers' website publishes only limited detail. This summary also draws on its channel partners' brochures, which differ in places (for example on plot sizes). Nothing here has been independently verified, so confirm it in writing before you decide."
+    },
+    {
+      "slug": "crown-residency",
+      "name": "Crown Residency",
+      "developer": "Gohil Developers",
+      "category": "Residential Plots",
+      "status": "Ongoing",
+      "placeholder": false,
+      "featured": false,
+      "tagline": "Gohil Developers' premium residential plotting at Anandpur, Dholera",
+      "summary": "A premium residential plotting project at Anandpur village in Dholera, with plots of about 100 to 250 sq. yd described as NA, NOC and title clear.",
+      "description": [
+        "Crown Residency is a residential plotting project by Gohil Developers at Anandpur village, Dholera, positioned as the developer's most premium plotted offering. Plots range from about 100 to 250 sq. yd and suit both compact and larger homes.",
+        "According to the developer's marketing material, the plots are NA approved, NOC cleared and title clear, with a plan pass for each plot. The layout includes a club house, landscaped gardens, internal RCC roads, a compound wall and entrance gate, street lights and a senior citizens' area.",
+        "Anandpur is close to the Ahmedabad–Dholera expressway and the airport under construction. Ask us for the site plan, survey number and RERA certificate before booking."
+      ],
+      "highlights": [
+        "Positioned as Gohil Developers' most premium plotting project",
+        "At Anandpur village, Dholera, near the expressway",
+        "Plots of about 100 – 250 sq. yd",
+        "Described as NA, NOC and title clear, with a plan pass per plot"
+      ],
+      "amenities": [
+        "Club house",
+        "24-hour security",
+        "Internal RCC roads",
+        "Compound wall",
+        "Entrance gate",
+        "Street lights",
+        "Underground drainage",
+        "Landscaped gardens",
+        "Water supply",
+        "Senior citizens' area"
+      ],
+      "nearby": [
+        {
+          "place": "Ahmedabad–Dholera expressway",
+          "distance": "Close by"
+        },
+        {
+          "place": "Dholera International Airport (under construction)",
+          "distance": "Short drive"
+        },
+        {
+          "place": "Tata Electronics semiconductor plant",
+          "distance": "Short drive"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "Gohil Developers"
+        },
+        {
+          "label": "Plot sizes",
+          "value": "≈ 100 – 250 sq. yd"
+        },
+        {
+          "label": "Location",
+          "value": "Anandpur village, Dholera"
+        },
+        {
+          "label": "Approvals",
+          "value": "NA, NOC, title clear (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Anandpur, Dholera, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Anandpur, Dholera, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "Marketing material says RERA registered. Number to be verified on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Gohil Developers' website lists this project but publishes little detail. This summary also draws on its channel partners' material. Nothing here has been independently verified, so confirm it in writing before you decide."
+    },
+    {
+      "slug": "dholera-forest-estate",
+      "name": "Dholera Forest Estate",
+      "developer": "SmartHomes Infrastructure",
+      "category": "Villas & Plots",
+      "status": "Ongoing",
+      "placeholder": false,
+      "featured": true,
+      "tagline": "A forest-themed township of serviced villas and plots near Dholera Smart City",
+      "summary": "A forest-themed township of about 1.98 lakh sq. yd with premium serviced villas and residential and commercial plots, described by SmartHomes as the first of its kind in Dholera.",
+      "description": [
+        "Dholera Forest Estate is a forest-themed township by SmartHomes Infrastructure Pvt. Ltd. in the Dholera Smart City region. It spreads across about 1.98 lakh square yards and combines premium serviced villas with planned residential and commercial plots.",
+        "The developer plans greenery throughout, with forest walkways, herb gardens, family spaces, a commercial hub and a clubhouse it calls Club Forest. It also sets aside 19 common plots for amenities.",
+        "The developer describes the land as NA/NOC approved and freehold. It suits a holiday home or long-term use. Ask us for the Phase 1 brochure and the approval documents."
+      ],
+      "highlights": [
+        "Forest-themed township, described as the first in Dholera",
+        "About 1.98 lakh sq. yd with 19 common plots for amenities",
+        "Serviced villas plus residential and commercial plots",
+        "Described as NA/NOC approved freehold land"
+      ],
+      "amenities": [
+        "Forest walkways",
+        "Herb gardens",
+        "Club Forest clubhouse",
+        "Family & children's spaces",
+        "Commercial hub",
+        "Eco-friendly design",
+        "Gated community"
+      ],
+      "nearby": [
+        {
+          "place": "Dholera Smart City (SIR)",
+          "distance": "In the vicinity"
+        },
+        {
+          "place": "Ahmedabad",
+          "distance": "≈ 100 km"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "SmartHomes Infrastructure Pvt. Ltd."
+        },
+        {
+          "label": "Configuration",
+          "value": "Serviced villas · residential & commercial plots"
+        },
+        {
+          "label": "Location",
+          "value": "Dholera Smart City region, Gujarat"
+        },
+        {
+          "label": "Project size",
+          "value": "≈ 1.98 lakh sq. yd (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Dholera Smart City region, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Dholera, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "To be verified on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from SmartHomes Infrastructure's public website and have not been independently verified. Confirm the exact location, approvals, RERA status, villa specifications and pricing in writing before you decide."
+    },
+    {
+      "slug": "dholera-expressway-city-v",
+      "name": "Dholera Expressway City V",
+      "developer": "SmartHomes Infrastructure",
+      "category": "Plots & Villas",
+      "status": "Ongoing",
+      "placeholder": false,
+      "featured": false,
+      "tagline": "185 plots with villa options at Anandpur, off the Ahmedabad–Dholera expressway",
+      "summary": "A plotted development with villa options at Anandpur, part of SmartHomes' 52-acre Dholera Expressway City township cluster near the expressway and the new airport.",
+      "description": [
+        "Dholera Expressway City V is the fifth cluster of SmartHomes Infrastructure's Dholera Expressway City and Expressway Avenue township, a 52-acre development spread across Anandpur and Pipli. This phase covers about 7.67 acres with 185 residential plots and a common amenity plot.",
+        "Plot super areas range from about 146 to 466 sq. yd. The developer describes them as title clear with NA, NOC and CLU approvals and ready for registration, and offers 1 and 2 BHK villa options.",
+        "The layout has a gated entrance with CCTV, 25–30 ft internal roads, landscaped parks, a children's play area, gazebo seating and box cricket. It is near the Ahmedabad–Dholera expressway and the Kashtbhanjandev Hanumanji temple at Kamiyala."
+      ],
+      "highlights": [
+        "Part of the 52-acre Dholera Expressway City township cluster",
+        "185 plots on about 7.67 acres, with 1 & 2 BHK villa options",
+        "Described as title clear with NA, NOC and CLU approvals",
+        "Near the Ahmedabad–Dholera expressway and the new airport"
+      ],
+      "amenities": [
+        "Gated entry with CCTV",
+        "25–30 ft internal roads",
+        "Landscaped parks",
+        "Children's play area",
+        "Gazebo seating",
+        "Box cricket",
+        "Common amenity plot"
+      ],
+      "nearby": [
+        {
+          "place": "Ahmedabad–Dholera expressway",
+          "distance": "Near"
+        },
+        {
+          "place": "Dholera International Airport (under construction)",
+          "distance": "Near"
+        },
+        {
+          "place": "Kashtbhanjandev Hanumanji temple, Kamiyala",
+          "distance": "Close by"
+        },
+        {
+          "place": "Ahmedabad",
+          "distance": "≈ 70 km via expressway"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "SmartHomes Infrastructure Pvt. Ltd."
+        },
+        {
+          "label": "Plot sizes",
+          "value": "≈ 146 – 466 sq. yd (super area)"
+        },
+        {
+          "label": "Location",
+          "value": "Anandpur, Taluka Dholera, Ahmedabad district"
+        },
+        {
+          "label": "Project size",
+          "value": "185 plots on ≈ 7.67 acres (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Anandpur, Dholera, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Anandpur, Dholera, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "To be verified on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from SmartHomes Infrastructure's public website and project brochure and have not been independently verified. Super area and carpet area differ, so confirm both, along with approvals and pricing, in writing before you decide."
+    },
+    {
+      "slug": "7-oak-super-city",
+      "name": "7 Oak Super City",
+      "developer": "7 Oak Developers",
+      "category": "Residential Plots",
+      "status": "New phase launched",
+      "placeholder": false,
+      "featured": true,
+      "tagline": "7 Oak's largest gated plot township, at the TP-1 entrance of Dholera SIR",
+      "summary": "A gated residential plot township of 1,181 plots on about 64 acres at Shela village, which the developer places at 0 km from the TP-1 entrance of Dholera SIR.",
+      "description": [
+        "7 Oak Super City is the largest residential project by 7 Oak Developers: a gated township of 1,181 plots on about 64.21 acres at Shela village, Dholera. Plots range from about 1,350 to 5,850 sq ft (about 125 to 545 sq m) and are described as NA/NOC cleared and ready to build.",
+        "The developer places the project at the TP-1 entrance of Dholera SIR, about 2.5 km from the Ambli junction on the Ahmedabad–Dholera expressway and about 8 km from the international airport.",
+        "Infrastructure includes paver-block roads, a perimeter wall with gates, 24-hour CCTV, street lighting, a security cabin, borewell water with storage, a private transformer and power backup. Plot owners get free clubhouse membership, as stated by the developer."
+      ],
+      "highlights": [
+        "1,181 plots on about 64 acres, 7 Oak's largest project",
+        "At the TP-1 entrance of Dholera SIR, as stated by the developer",
+        "Plots of about 1,350 – 5,850 sq ft, NA/NOC cleared",
+        "Free clubhouse membership, gated with 24-hour security"
+      ],
+      "amenities": [
+        "Free clubhouse membership",
+        "Entrance gate",
+        "Boundary wall",
+        "Duplex gazebo",
+        "Tree plantation",
+        "Walking track",
+        "Meditation area",
+        "Children's play area",
+        "Street lights",
+        "Water & electricity connection",
+        "Car parking",
+        "24-hour security"
+      ],
+      "nearby": [
+        {
+          "place": "TP-1 Dholera SIR entrance",
+          "distance": "0 km"
+        },
+        {
+          "place": "Dholera's largest community park",
+          "distance": "≈ 0.5 km"
+        },
+        {
+          "place": "Artificial riverfront",
+          "distance": "≈ 1.5 km"
+        },
+        {
+          "place": "Ambli junction, Ahmedabad–Dholera expressway",
+          "distance": "≈ 2.5 km"
+        },
+        {
+          "place": "Knowledge & IT zone",
+          "distance": "≈ 3 km"
+        },
+        {
+          "place": "City centre zone",
+          "distance": "≈ 3.5 km"
+        },
+        {
+          "place": "ABCD Building",
+          "distance": "≈ 7 km"
+        },
+        {
+          "place": "International airport",
+          "distance": "≈ 8 km"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "7 Oak Developers"
+        },
+        {
+          "label": "Plot sizes",
+          "value": "≈ 1,350 – 5,850 sq ft"
+        },
+        {
+          "label": "Location",
+          "value": "Shela village, Dholera, Ahmedabad district"
+        },
+        {
+          "label": "Project size",
+          "value": "1,181 plots on ≈ 64.21 acres (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Shela, Dholera, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Shela, Dholera, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "The developer says not all its projects are RERA registered. Verify this project on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from 7 Oak Developers' public website and have not been independently verified. Distances are the developer's figures. Confirm the RERA status, plot and pricing in writing before you decide."
+    },
+    {
+      "slug": "7-oak-shangri-la",
+      "name": "7 Oak Shangri-La",
+      "developer": "7 Oak Developers",
+      "category": "Residential Plots",
+      "status": "New phase launched",
+      "placeholder": false,
+      "featured": true,
+      "tagline": "907 gated plots with a clubhouse, pool and gym on the Pipli–Fedara road",
+      "summary": "A fully gated plot township of 907 plots on about 37.65 acres at Pipli, near the Ahmedabad–Dholera expressway, with a clubhouse, swimming pool and gymnasium.",
+      "description": [
+        "7 Oak Shangri-La is a gated residential plot township by 7 Oak Developers on the Pipli–Fedara road at Pipli village, Dholera. It spans about 37.65 acres with 907 plots of about 1,170 to 4,680 sq ft, described as NA/NOC cleared and ready to build.",
+        "Lifestyle amenities include a clubhouse with free membership, gymnasium, swimming pool, indoor games, café, library, landscaped gardens, jogging tracks and meditation zones.",
+        "The infrastructure includes paver-block and RCC roads, perimeter fencing with gates, 24-hour CCTV and a security cabin, borewell water with storage, a private transformer and rainwater harvesting. The developer places it about 1 km from the expressway and about 2.5 km from Dholera SIR."
+      ],
+      "highlights": [
+        "907 plots on about 37.65 acres, new phase launched",
+        "Clubhouse with free membership, pool and gym",
+        "About 1 km from the Ahmedabad–Dholera expressway (as stated)",
+        "Plots of about 1,170 – 4,680 sq ft, NA/NOC cleared"
+      ],
+      "amenities": [
+        "Free clubhouse membership",
+        "Swimming pool",
+        "Gymnasium",
+        "Indoor games",
+        "Café",
+        "Library",
+        "Park & landscaped gardens",
+        "Jogging track",
+        "Meditation zone",
+        "RCC roads",
+        "24x7 water & electricity",
+        "Security cabin & CCTV",
+        "Rainwater harvesting"
+      ],
+      "nearby": [
+        {
+          "place": "Ahmedabad–Dholera expressway",
+          "distance": "≈ 1 km"
+        },
+        {
+          "place": "Semi high-speed rail corridor",
+          "distance": "≈ 1 km"
+        },
+        {
+          "place": "Dholera International Airport",
+          "distance": "≈ 1.5 – 4.5 km (developer figures vary)"
+        },
+        {
+          "place": "Dholera SIR",
+          "distance": "≈ 2.5 km"
+        },
+        {
+          "place": "Ahmedabad",
+          "distance": "≈ 70 km"
+        },
+        {
+          "place": "Vadodara",
+          "distance": "≈ 90 km"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "7 Oak Developers"
+        },
+        {
+          "label": "Plot sizes",
+          "value": "≈ 1,170 – 4,680 sq ft"
+        },
+        {
+          "label": "Location",
+          "value": "Pipli–Fedara road, Pipli, Dholera"
+        },
+        {
+          "label": "Project size",
+          "value": "907 plots on ≈ 37.65 acres (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Pipli, Dholera, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Pipli, Dholera, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "The developer says not all its projects are RERA registered. Verify this project on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from 7 Oak Developers' public website and have not been independently verified. The developer's own distance figures differ in places. Confirm the RERA status, plot and pricing in writing before you decide."
+    },
+    {
+      "slug": "7-oak-gateway",
+      "name": "7 Oak Gateway",
+      "developer": "7 Oak Developers",
+      "category": "Residential Plots",
+      "status": "For sale",
+      "placeholder": false,
+      "featured": false,
+      "tagline": "Compact gated plots at Valinda, at the TP-1 entrance of Dholera SIR",
+      "summary": "A gated community of 213 compact residential plots of about 1,000 to 1,500 sq ft at Valinda village, which the developer places at the TP-1 entrance of Dholera SIR.",
+      "description": [
+        "7 Oak Gateway is a gated residential plot community by 7 Oak Developers at Valinda village, Dholera. It has 213 plots of about 1,000 to 1,500 sq ft, described as NA/NOC cleared and ready to build, set among tree plantations.",
+        "The project has paver-block and CC roads, a perimeter wall with gates, 24-hour water and electricity, street lighting, a borewell, a private transformer, a security cabin and percolation walls, plus walking and cycling tracks.",
+        "The developer places it at 0 km from the TP-1 entrance of Dholera SIR, about 3 km from the Ahmedabad–Dholera expressway and about 6 km from the airport link road."
+      ],
+      "highlights": [
+        "213 compact plots, a smaller entry ticket in the 7 Oak range",
+        "At the TP-1 entrance of Dholera SIR, as stated by the developer",
+        "Walking & cycling tracks with tree plantation",
+        "Plots of about 1,000 – 1,500 sq ft, NA/NOC cleared"
+      ],
+      "amenities": [
+        "Entrance gate",
+        "Boundary wall",
+        "Tree plantation",
+        "Walking & cycling track",
+        "Street lights",
+        "CC roads",
+        "Water connection",
+        "Electricity connection",
+        "Security cabin"
+      ],
+      "nearby": [
+        {
+          "place": "TP-1 Dholera SIR entrance",
+          "distance": "0 km"
+        },
+        {
+          "place": "Dholera's largest community park",
+          "distance": "≈ 1.5 km"
+        },
+        {
+          "place": "Ahmedabad–Dholera expressway",
+          "distance": "≈ 3 km"
+        },
+        {
+          "place": "Semi high-speed rail corridor",
+          "distance": "≈ 3 km"
+        },
+        {
+          "place": "City centre zone / Knowledge & IT zone",
+          "distance": "≈ 3.5 km"
+        },
+        {
+          "place": "Airport link road",
+          "distance": "≈ 6 km"
+        },
+        {
+          "place": "ABCD Building",
+          "distance": "≈ 7.5 km"
+        }
+      ],
+      "specs": [
+        {
+          "label": "Developer",
+          "value": "7 Oak Developers"
+        },
+        {
+          "label": "Plot sizes",
+          "value": "≈ 1,000 – 1,500 sq ft"
+        },
+        {
+          "label": "Location",
+          "value": "Valinda village, Dholera"
+        },
+        {
+          "label": "Project size",
+          "value": "213 plots (as stated by the developer)"
+        },
+        {
+          "label": "Possession",
+          "value": null
+        }
+      ],
+      "price": null,
+      "location": {
+        "area": "Valinda, Dholera, Gujarat",
+        "lat": null,
+        "lng": null,
+        "mapQuery": "Valinda, Dholera, Gujarat, India"
+      },
+      "rera": {
+        "registrationNumber": null,
+        "authority": "Gujarat RERA",
+        "status": "The developer says not all its projects are RERA registered. Verify this project on the Gujarat RERA portal"
+      },
+      "brochure": null,
+      "sourceNote": "Details are summarised from 7 Oak Developers' public website and have not been independently verified. Confirm the RERA status, plot and pricing in writing before you decide."
+    }
+  ]
+}

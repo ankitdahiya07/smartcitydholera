@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ContactButton from '@/components/ContactButton.astro';
+import EnquiryForm from '@/components/EnquiryForm.astro';
+import MapEmbed from '@/components/MapEmbed.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/config/site';
+import { generalMessage, siteVisitMessage } from '@/lib/whatsapp';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact/' },
+];
+const a = site.address;
+const clean = (v: string) => (v.includes('PLACEHOLDER') ? '' : v);
+const address = [clean(a.street), clean(a.locality), `${a.city}, ${a.region} ${clean(a.postalCode)}`.trim()].filter(Boolean);
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: new URL('/contact/', site.url).toString(),
+  name: `Contact ${site.name}`,
+  isPartOf: { '@id': `${site.url}/#website` },
+};
+---
+
+<BaseLayout
+  path="/contact/"
+  title="Contact Us: Dholera Enquiries & Site Visit Booking"
+  description="Contact Smart City Dholera by WhatsApp, phone or email, or send an enquiry to book a Dholera site visit and request project brochures."
+  whatsappMessage={generalMessage()}
+  schemas={[breadcrumbSchema(crumbs), contactSchema]}
+>
+  <PageHero eyebrow="Contact" title="Let's get you inside Dholera" intro="Choose the way that suits you. We reply with verified information, never pressure." crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container-x grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+      <div class="space-y-5">
+        <div class="card-luxe p-6">
+          <h2 class="text-2xl">Reach us directly</h2>
+          <div class="mt-5 grid gap-3">
+            <ContactButton kind="whatsapp" label="Chat on WhatsApp" message={generalMessage()} location="contact_page" block />
+            <ContactButton kind="whatsapp" variant="gold" label="Book a site visit" message={siteVisitMessage()} location="contact_page" intent="site_visit" block />
+            <ContactButton kind="phone" location="contact_page" block />
+            <ContactButton kind="email" label="Email us" location="contact_page" block />
+            <p class="text-center text-sm text-navy-700">
+              {[site.contact.email, site.contact.emailSecondary].filter(Boolean).join(' · ')}
+            </p>
+          </div>
+        </div>
+
+        <div class="card-luxe p-6">
+          <h2 class="text-2xl">Business details</h2>
+          <ul class="mt-4 space-y-4 text-sm leading-6 text-navy-700">
+            <li class="flex gap-3"><Icon name="building" size={18} class="mt-0.5 shrink-0 text-gold-600" /><span>{clean(site.legalName) || site.name}</span></li>
+            <li class="flex gap-3"><Icon name="pin" size={18} class="mt-0.5 shrink-0 text-gold-600" /><address class="not-italic">{address.map((l) => <span class="block">{l}</span>)}</address></li>
+            <li class="flex gap-3"><Icon name="clock" size={18} class="mt-0.5 shrink-0 text-gold-600" /><span>{site.contact.hours}</span></li>
+            <li class="flex gap-3">
+              <Icon name="shield" size={18} class="mt-0.5 shrink-0 text-gold-600" />
+              <span>{site.registrations.reraAgentNumber ? `Gujarat RERA agent no. ${site.registrations.reraAgentNumber}` : 'RERA registration details to be displayed once verified'}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <EnquiryForm location="contact_page_form" id="contact-enquiry" />
+    </div>
+  </section>
+
+  <section class="section defer-render bg-navy-50 !py-14">
+    <div class="container-x">
+      <h2 class="text-2xl sm:text-3xl">Dholera on the map</h2>
+      <MapEmbed class="mt-6" query={site.mapCentre.query} lat={site.mapCentre.lat} lng={site.mapCentre.lng} title="Map of Dholera SIR, Gujarat" location="contact_map" approximate />
+    </div>
+  </section>
+</BaseLayout>

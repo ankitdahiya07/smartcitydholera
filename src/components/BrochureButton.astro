@@ -1,0 +1,41 @@
+---
+/**
+ * Brochure download. If the project has a verified PDF in /public/brochures it downloads directly;
+ * otherwise the visitor is sent to WhatsApp to request it (no broken links, no fake files).
+ */
+import Icon from './Icon.astro';
+import ContactButton from './ContactButton.astro';
+import { brochureMessage } from '@/lib/whatsapp';
+import type { Project } from '@/lib/projects';
+
+interface Props { project: Project; location: string; variant?: 'gold' | 'outline' | 'outline-light' | 'navy'; block?: boolean }
+const { project: p, location, variant = 'outline', block = false } = Astro.props;
+---
+
+{
+  p.brochure ? (
+    <a
+      href={p.brochure}
+      download
+      class:list={['btn', `btn-${variant}`, block && 'w-full']}
+      data-track="brochure_download"
+      data-track-location={location}
+      data-track-project={p.slug}
+      data-track-intent="brochure"
+    >
+      <Icon name="download" size={20} />
+      <span>Download brochure (PDF)</span>
+    </a>
+  ) : (
+    <ContactButton
+      kind="whatsapp"
+      variant={variant}
+      label="Request brochure"
+      message={brochureMessage(p.name)}
+      location={location}
+      project={p.slug}
+      intent="brochure"
+      block={block}
+    />
+  )
+}

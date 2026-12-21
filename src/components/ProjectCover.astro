@@ -1,0 +1,141 @@
+---
+/**
+ * Cover image for a project.
+ *  - If `src/assets/projects/<slug>.(jpg|jpeg|png|webp|avif)` exists, it is optimised by Astro
+ *    (responsive srcset, modern formats, explicit dimensions, lazy-loaded).
+ *  - Otherwise an original illustrated scene is drawn in SVG, so no stock/protected imagery is used.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  slug: string;
+  name: string;
+  category: string;
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+}
+const { slug, name, category, eager = false, sizes = '(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw', class: className = '' } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/projects/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const match = Object.entries(images).find(([p]) => p.replace(/^.*\//, '').replace(/\.[^.]+$/, '') === slug);
+
+// ---- Illustrated scene (perspective plot grid) ----
+const nature = /holiday|farm|weekend|villa|forest/i.test(category);
+const built = /apartment|studio|hotel|hospitality|township|commercial/i.test(category);
+const towers = built
+  ? [
+      { x: 132, w: 36, h: 92 },
+      { x: 178, w: 44, h: 138 },
+      { x: 232, w: 36, h: 110 },
+    ].map((t) => ({ ...t, h: t.h * (0.85 + ((slug.length * 7) % 10) / 40) }))
+  : [];
+const VP = { x: 200, y: 138 };
+const HORIZON = 150;
+const xAt = (xb: number, y: number) => VP.x + ((xb - VP.x) * (y - VP.y)) / (250 - VP.y);
+const verticals = Array.from({ length: 13 }, (_, i) => -400 + i * 100);
+const rows = [150, 158, 170, 188, 214, 250];
+
+let s = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rand = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) >>> 8) / 16777216;
+
+const plots: string[] = [];
+for (let r = 1; r < rows.length - 1; r++) {
+  for (let v = 2; v < verticals.length - 3; v++) {
+    if (rand() > 0.72) {
+      const [y1, y2] = [rows[r], rows[r + 1]];
+      const [a, b] = [verticals[v], verticals[v + 1]];
+      plots.push(`${xAt(a, y1)},${y1} ${xAt(b, y1)},${y1} ${xAt(b, y2)},${y2} ${xAt(a, y2)},${y2}`);
+    }
+  }
+}
+const skyline = Array.from({ length: 16 }, (_, i) => ({ x: 20 + i * 23, h: 6 + Math.round(rand() * (i > 5 && i < 11 ? 26 : 14)) }));
+const trees = Array.from({ length: nature ? 16 : 6 }, () => {
+  const y = 160 + rand() * 80;
+  const side = rand() > 0.5 ? 1 : -1;
+  const x = VP.x + side * (30 + rand() * 170) * ((y - VP.y) / 110 + 0.2);
+  return { x, y, r: 3 + ((y - 150) / 100) * 9 };
+}).sort((a, b) => a.y - b.y);
+const id = `pc-${slug}`;
+---
+
+{
+  match ? (
+    <Image
+      src={match[1].default}
+      alt={`${name} — ${category} in Dholera`}
+      widths={[480, 800, 1200]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+      class:list={['h-full w-full object-cover', className]}
+    />
+  ) : (
+    <div class:list={['relative h-full w-full overflow-hidden bg-navy-900', className]} role="img" aria-label={`Artistic illustration for ${name}`}>
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#071427" />
+            <stop offset=".45" stop-color="#1a3a66" />
+            <stop offset=".78" stop-color={nature ? '#5b6f6a' : '#7a6a55'} />
+            <stop offset="1" stop-color="#e3c777" />
+          </linearGradient>
+          <radialGradient id={`${id}-sun`}>
+            <stop offset="0" stop-color="#fff4cf" />
+            <stop offset=".35" stop-color="#f3dc94" stop-opacity=".9" />
+            <stop offset="1" stop-color="#e3c777" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id={`${id}-ground`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color={nature ? '#1d3b36' : '#16305a'} />
+            <stop offset="1" stop-color="#071427" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height={HORIZON} fill={`url(#${id}-sky)`} />
+        <circle cx={nature ? 110 : 290} cy="128" r="64" fill={`url(#${id}-sun)`} />
+        <circle cx={nature ? 110 : 290} cy="130" r="15" fill="#fff4cf" opacity=".95" />
+        {nature ? (
+          <path d="M0 150 C60 128 110 140 160 132 S270 120 320 134 S380 140 400 136 V150 H0Z" fill="#132a3e" opacity=".85" />
+        ) : (
+          skyline.map((b) => <rect x={b.x} y={HORIZON - b.h} width="17" height={b.h} fill="#0b1f3a" opacity=".75" />)
+        )}
+        <rect y={HORIZON} width="400" height={250 - HORIZON} fill={`url(#${id}-ground)`} />
+        {plots.map((p) => <polygon points={p} fill="#c9a24b" fill-opacity=".22" />)}
+        <g stroke="#e3c777" stroke-opacity=".45" stroke-width=".8">
+          {rows.map((y) => <path d={`M0 ${y}H400`} />)}
+          {verticals.map((xb) => <path d={`M${xAt(xb, HORIZON)} ${HORIZON}L${xb} 250`} />)}
+        </g>
+        <path d={`M${xAt(170, HORIZON)} ${HORIZON}L150 250H250L${xAt(230, HORIZON)} ${HORIZON}Z`} fill="#e3c777" fill-opacity=".14" />
+        {trees.map((t) => (
+          <g>
+            <rect x={t.x - t.r * 0.12} y={t.y - t.r * 0.2} width={t.r * 0.24} height={t.r * 0.9} fill="#0b1f3a" />
+            <circle cx={t.x} cy={t.y - t.r * 0.6} r={t.r} fill={nature ? '#2f6b4f' : '#24524a'} stroke="#e3c777" stroke-opacity=".35" stroke-width=".6" />
+          </g>
+        ))}
+        {towers.map((t) => (
+          <g>
+            <rect x={t.x} y={228 - t.h} width={t.w} height={t.h} rx="2" fill="#0d2443" stroke="#e3c777" stroke-opacity=".7" />
+            <rect x={t.x} y={228 - t.h} width={t.w * 0.35} height={t.h} fill="#e3c777" fill-opacity=".12" />
+            {Array.from({ length: Math.floor((t.h - 12) / 11) }, (_, r) =>
+              [0.2, 0.5, 0.8].map((c) => (
+                <rect x={t.x + t.w * c - 2.5} y={228 - t.h + 8 + r * 11} width="5" height="5" fill="#f3dc94" fill-opacity={(r + c * 10) % 3 === 0 ? 0.25 : 0.8} />
+              )),
+            )}
+          </g>
+        ))}
+        {!nature && !built && (
+          <g transform="translate(200 214)" fill="none" stroke="#f3dc94" stroke-width="2.2">
+            <path d="M-34 32V-6M34 32V-6" />
+            <path d="M-38 -6H38" />
+            <path d="M-30 -6C-30 -30 30 -30 30 -6" />
+            <rect x="-40" y="-10" width="8" height="42" fill="#0b1f3a" />
+            <rect x="32" y="-10" width="8" height="42" fill="#0b1f3a" />
+          </g>
+        )}
+      </svg>
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+      <span class="absolute left-4 top-4 rounded-full bg-gradient-to-r from-gold-300 to-gold-500 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-navy-950 shadow">{category}</span>
+      <span class="absolute bottom-3 right-4 text-[10px] font-medium uppercase tracking-[0.2em] text-gold-300/80">Artistic illustration</span>
+    </div>
+  )
+}

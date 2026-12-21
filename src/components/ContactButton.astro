@@ -1,0 +1,61 @@
+---
+/**
+ * One component for every lead-generating link. Emits `data-track*` attributes
+ * that the analytics script turns into GA4 events.
+ */
+import Icon from './Icon.astro';
+import { whatsappUrl, telUrl, mailUrl } from '@/lib/whatsapp';
+import { site } from '@/config/site';
+
+interface Props {
+  kind: 'whatsapp' | 'phone' | 'email';
+  /** Pre-filled WhatsApp message (whatsapp) or email body (email). */
+  message?: string;
+  label?: string;
+  /** Where on the site the button lives, for analytics. */
+  location: string;
+  /** Project slug/name for analytics. */
+  project?: string;
+  /** Marks the lead as a site-visit request. */
+  intent?: 'enquiry' | 'site_visit' | 'brochure';
+  variant?: 'wa' | 'gold' | 'navy' | 'outline' | 'outline-light';
+  class?: string;
+  block?: boolean;
+}
+
+const {
+  kind,
+  message = '',
+  label,
+  location,
+  project = '',
+  intent = 'enquiry',
+  variant,
+  class: className = '',
+  block = false,
+} = Astro.props;
+
+const defaults = {
+  whatsapp: { href: whatsappUrl(message), icon: 'whatsapp', label: 'Chat on WhatsApp', variant: 'wa', event: 'whatsapp_click' },
+  phone: { href: telUrl(), icon: 'phone', label: `Call ${site.contact.phoneDisplay}`, variant: 'navy', event: 'phone_click' },
+  email: { href: mailUrl('Dholera property enquiry', message), icon: 'mail', label: 'Email us', variant: 'outline', event: 'email_click' },
+} as const;
+
+const d = defaults[kind];
+const text = label ?? d.label;
+const v = variant ?? d.variant;
+const external = kind === 'whatsapp';
+---
+
+<a
+  href={d.href}
+  class:list={['btn', `btn-${v}`, block && 'w-full', className]}
+  data-track={d.event}
+  data-track-location={location}
+  data-track-project={project}
+  data-track-intent={intent}
+  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+>
+  <Icon name={d.icon} size={20} />
+  <span>{text}</span>
+</a>

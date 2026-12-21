@@ -1,0 +1,50 @@
+---
+/** Original illustration: a stylised planned-city grid. Inline SVG, zero network requests. */
+const blocks = [
+  [70, 70, 90, 70], [180, 70, 70, 40], [270, 70, 80, 70], [70, 160, 60, 80],
+  [150, 130, 100, 110], [270, 160, 80, 50], [270, 230, 80, 60], [70, 260, 80, 90],
+  [170, 260, 80, 90], [270, 310, 80, 40],
+];
+const accent = new Set([4, 8]);
+---
+
+<svg viewBox="0 0 420 420" role="img" aria-label="Stylised plan of a master-planned smart city grid" class="h-auto w-full">
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a3a66" />
+      <stop offset="1" stop-color="#0b1f3a" />
+    </linearGradient>
+    <linearGradient id="hero-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3c777" />
+      <stop offset="1" stop-color="#b08a36" />
+    </linearGradient>
+  </defs>
+  <rect width="420" height="420" rx="28" fill="url(#hero-bg)" />
+  <rect x="1" y="1" width="418" height="418" rx="27" fill="none" stroke="#c9a24b" stroke-opacity=".45" />
+  <g stroke="#c9a24b" stroke-opacity=".18">
+    {Array.from({ length: 13 }, (_, i) => <path d={`M${30 + i * 30} 30V390M30 ${30 + i * 30}H390`} />)}
+  </g>
+  <circle cx="210" cy="190" r="150" fill="none" stroke="#c9a24b" stroke-opacity=".35" stroke-dasharray="3 7" />
+  <circle cx="210" cy="190" r="95" fill="none" stroke="#c9a24b" stroke-opacity=".3" stroke-dasharray="3 7" />
+  <path d="M30 330 390 70" stroke="#e3c777" stroke-opacity=".6" stroke-width="2" />
+  {
+    blocks.map(([x, y, w, h], i) => (
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx="6"
+        fill={accent.has(i) ? 'url(#hero-gold)' : '#ffffff'}
+        fill-opacity={accent.has(i) ? '0.95' : '0.07'}
+        stroke="#e3c777"
+        stroke-opacity={accent.has(i) ? '0' : '0.5'}
+      />
+    ))
+  }
+  <g transform="translate(200 175)">
+    <path d="M10 0C4.5 0 0 4.4 0 9.8 0 17 10 26 10 26s10-9 10-16.2C20 4.4 15.5 0 10 0z" fill="#0b1f3a" stroke="#fff" stroke-width="2" />
+    <circle cx="10" cy="9.5" r="3.6" fill="#e3c777" />
+  </g>
+  <text x="30" y="396" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" letter-spacing="2.5" fill="#e3c777" fill-opacity=".9">ILLUSTRATIVE PLAN — NOT TO SCALE</text>
+</svg>

@@ -1,0 +1,34 @@
+---
+/** RERA status panel. Shows the registration number only when verified data exists. */
+import Icon from './Icon.astro';
+import { site } from '@/config/site';
+
+interface Props { number?: string | null; authority?: string; status?: string; compact?: boolean }
+const { number = null, authority = 'Gujarat RERA', status = 'To be verified', compact = false } = Astro.props;
+---
+
+<aside class:list={['rounded-2xl border border-gold-300 bg-gold-50 p-5', compact ? '' : 'sm:p-6']} aria-label="RERA registration">
+  <div class="flex items-start gap-3">
+    <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-900 text-gold-400">
+      <Icon name="shield" size={20} />
+    </span>
+    <div>
+      <h3 class="font-sans text-base font-semibold text-navy-900">RERA registration</h3>
+      {
+        number ? (
+          <p class="mt-1 text-sm leading-6 text-navy-800">
+            Registration no. <strong class="font-semibold">{number}</strong> ({authority})
+          </p>
+        ) : (
+          <p class="mt-1 text-sm leading-6 text-navy-800">
+            Registration number: <strong class="font-semibold">{status}</strong>. We publish a number only after verifying it on the official portal.
+          </p>
+        )
+      }
+      <p class="mt-2 text-sm leading-6 text-navy-700">
+        Always cross-check on the
+        <a class="font-medium underline decoration-gold-600 decoration-2 underline-offset-2 hover:text-navy-900" href={site.officialLinks.gujrera} target="_blank" rel="noopener noreferrer" data-track="rera_verify_click" data-track-location="rera_box">official Gujarat RERA portal</a>.
+      </p>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,196 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProjectCover from '@/components/ProjectCover.astro';
+import ContactButton from '@/components/ContactButton.astro';
+import BrochureButton from '@/components/BrochureButton.astro';
+import ReraBox from '@/components/ReraBox.astro';
+import MapEmbed from '@/components/MapEmbed.astro';
+import EnquiryForm from '@/components/EnquiryForm.astro';
+import Icon from '@/components/Icon.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getProjects, getProject, priceLabel } from '@/lib/projects';
+import { projectMessage, siteVisitMessage } from '@/lib/whatsapp';
+import { breadcrumbSchema, projectSchema } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return getProjects().map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const p = getProject(slug!)!;
+const path = `/projects/${p.slug}/`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Projects', href: '/projects/' },
+  { name: p.name, href: path },
+];
+const others = getProjects().filter((o) => o.slug !== p.slug).slice(0, 3);
+const hasMapPoint = p.location.lat != null && p.location.lng != null;
+---
+
+<BaseLayout
+  path={path}
+  title={`${p.name}: Invest Inside Dholera`}
+  description={`${p.tagline}. View RERA status, brochure and location, and book a site visit for ${p.name} in Dholera, Gujarat.`.slice(0, 160)}
+  noindex={p.placeholder}
+  whatsappMessage={projectMessage(p.name)}
+  project={p.slug}
+  schemas={[
+    breadcrumbSchema(crumbs),
+    projectSchema({ name: p.name, description: p.summary, href: path, area: p.location.area, lat: p.location.lat, lng: p.location.lng }),
+  ]}
+>
+  <section class="border-b border-navy-100 bg-navy-50 py-5">
+    <div class="container-x"><Breadcrumbs items={crumbs} /></div>
+  </section>
+
+  <section class="section !pb-8 !pt-8 sm:!pt-10">
+    <div class="container-x grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <div class="group aspect-[16/9] overflow-hidden rounded-[1.75rem] shadow-lift ring-1 ring-gold-400/40">
+          <ProjectCover slug={p.slug} name={p.name} category={p.category} eager sizes="(min-width: 1024px) 60vw, 100vw" />
+        </div>
+
+        <div class="mt-8">
+          {p.placeholder && <div class="mb-4"><p class="inline-block rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-700">Sample listing — details to be verified</p></div>}
+          <div class="flex flex-wrap items-center gap-3">
+            <p class="eyebrow !mb-0">{p.category}</p>
+            {p.status && <span class="rounded-full bg-navy-900 px-3 py-1 text-xs font-semibold text-gold-300">{p.status}</span>}
+          </div>
+          {p.developer && <p class="text-sm font-medium text-navy-600">A project by {p.developer}</p>}
+          <h1 class="mt-1 text-4xl font-semibold sm:text-5xl">{p.name}</h1>
+          <p class="mt-4 text-lg leading-8 text-navy-700">{p.tagline}</p>
+          <p class="mt-3 flex items-center gap-2 text-navy-700"><Icon name="pin" size={18} class="text-gold-600" />{p.location.area}</p>
+        </div>
+
+        <div class="prose-content mt-8">
+          <h2 class="!mt-0">About this project</h2>
+          {p.description.map((d) => <p>{d}</p>)}
+          <h2>Highlights</h2>
+          <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
+        </div>
+
+        {
+          p.amenities && p.amenities.length > 0 && (
+            <div class="mt-12">
+              <h2 class="text-2xl font-semibold">Amenities</h2>
+              <p class="mt-1 text-sm text-navy-600">As listed by the developer.</p>
+              <ul class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {p.amenities.map((a) => (
+                  <li class="card-luxe flex items-center gap-3 !rounded-xl px-4 py-3 text-sm font-medium text-navy-900">
+                    <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-300 to-gold-600 text-navy-950"><Icon name="check" size={14} /></span>
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          p.nearby && p.nearby.length > 0 && (
+            <div class="mt-12">
+              <h2 class="text-2xl font-semibold">Connectivity</h2>
+              <p class="mt-1 text-sm text-navy-600">Approximate distances as stated by the developer. Please verify.</p>
+              <dl class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {p.nearby.map((n) => (
+                  <div class="flex flex-col-reverse rounded-xl bg-navy-900 px-4 py-4 text-white ring-1 ring-gold-400/30">
+                    <dt class="mt-1 text-xs leading-4 text-navy-200">{n.place}</dt>
+                    <dd class="font-serif text-xl font-semibold text-gold-300">{n.distance}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )
+        }
+
+        <h2 class="mt-12 text-2xl">Project details</h2>
+        <dl class="card mt-4 divide-y divide-navy-100 overflow-hidden">
+          <div class="grid gap-1 px-5 py-4 sm:grid-cols-[12rem_1fr]">
+            <dt class="text-sm font-semibold">Price</dt>
+            <dd class="text-sm text-navy-700">{priceLabel(p)}</dd>
+          </div>
+          {
+            p.specs.map((s) => (
+              <div class="grid gap-1 px-5 py-4 sm:grid-cols-[12rem_1fr]">
+                <dt class="text-sm font-semibold">{s.label}</dt>
+                <dd class="text-sm text-navy-700">{s.value ?? 'On request'}</dd>
+              </div>
+            ))
+          }
+          <div class="grid gap-1 px-5 py-4 sm:grid-cols-[12rem_1fr]">
+            <dt class="text-sm font-semibold">RERA</dt>
+            <dd class="text-sm text-navy-700">{p.rera.registrationNumber ?? p.rera.status}</dd>
+          </div>
+        </dl>
+        {
+          p.sourceNote && (
+            <p class="mt-6 flex gap-3 rounded-xl border border-gold-300 bg-gold-50 p-4 text-sm leading-6 text-navy-800">
+              <Icon name="file" size={18} class="mt-0.5 shrink-0 text-gold-700" />
+              <span>{p.sourceNote}</span>
+            </p>
+          )
+        }
+      </div>
+
+      <aside class="lg:sticky lg:top-28 lg:self-start" aria-label="Enquire about this project">
+        <div class="card-luxe space-y-4 overflow-hidden p-6">
+          <div class="-mx-6 -mt-6 mb-2 bg-gradient-to-br from-navy-900 to-navy-800 px-6 py-5 text-white">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-300">Price</p>
+            <p class="mt-1 font-serif text-2xl font-semibold">{priceLabel(p)}</p>
+            <p class="mt-1 text-xs text-navy-200">Current pricing and availability shared on enquiry</p>
+          </div>
+          <ContactButton kind="whatsapp" label="Enquire on WhatsApp" message={projectMessage(p.name)} location="project_detail" project={p.slug} block />
+          <ContactButton kind="whatsapp" variant="gold" label="Book a site visit" message={siteVisitMessage(p.name)} location="project_detail" project={p.slug} intent="site_visit" block />
+          <BrochureButton project={p} location="project_detail" block />
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <ContactButton kind="phone" label="Call" variant="outline" location="project_detail" project={p.slug} block />
+            <ContactButton kind="email" label="Email" message={`Hello, I would like more information about ${p.name} in Dholera.`} location="project_detail" project={p.slug} block />
+          </div>
+        </div>
+        <div class="mt-6">
+          <ReraBox number={p.rera.registrationNumber} authority={p.rera.authority} status={p.rera.status} compact />
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section defer-render !pt-8">
+    <div class="container-x">
+      <h2 class="text-2xl sm:text-3xl">Location</h2>
+      <MapEmbed
+        class="mt-6"
+        query={p.location.mapQuery}
+        lat={p.location.lat}
+        lng={p.location.lng}
+        title={`Map showing ${p.name}`}
+        location="project_detail_map"
+        approximate={!hasMapPoint}
+      />
+    </div>
+  </section>
+
+  <section class="section defer-render bg-navy-50 !py-14">
+    <div class="container-x grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <h2 class="text-3xl">Request details</h2>
+        <p class="mt-3 text-base leading-7 text-navy-700">Ask for the brochure, RERA status, document list or a site visit for {p.name}.</p>
+      </div>
+      <EnquiryForm defaultInterest={p.slug} location="project_detail_form" id="project-enquiry" />
+    </div>
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="section defer-render">
+        <div class="container-x">
+          <h2 class="text-3xl">Other projects</h2>
+          <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {others.map((o) => <ProjectCard project={o} location="project_related" />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
